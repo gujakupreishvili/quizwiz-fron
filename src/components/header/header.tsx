@@ -1,5 +1,4 @@
 import logo from "../../assets/headerLogo.svg";
-import searchIcon from "../../assets/Icons/searchIcon.svg";
 // import hamburgerIcon from "../../assets/Icons/hamburgerIcon.svg";
 import { useState } from "react";
 import HeaderHamburgerModal from "../../modals/headerHamburgerModal";
@@ -26,7 +25,9 @@ export default function Header() {
             <SearchIcon/>
             <input type="text" placeholder="Search" className="w-20" />
           </div>
+          <div className="flex lg:hidden">
           <Button icon={HamburgerIcon} onClick={() => setCheckHamburger(true)}/>
+          </div>
           <div className=" hidden lg:flex items-center gap-2.5">
             <Button text="Sign up" className="bg-black text-white py-3 px-7 rounded-sm font-family-raleway font-bold" />
             <Button text="Log in" className="text-purple font-family-raleway font-bold px-7" />
