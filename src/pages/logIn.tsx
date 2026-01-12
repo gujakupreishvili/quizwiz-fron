@@ -4,6 +4,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "../utils/validation/loginValidationSchema";
 import type z from "zod";
+import { axiosInstance } from "../lib/axiosInstance";
+import { useMutation } from "@tanstack/react-query";
 
 type TSLoginSchema = z.infer<typeof loginSchema>;
 
@@ -17,10 +19,21 @@ export default function Login() {
     resolver: zodResolver(loginSchema),
   });
 
-
+  const loginMutation = useMutation({
+    mutationFn: async (data: TSLoginSchema) => {
+      const res = await axiosInstance.post("/login", data);
+      return res.data;
+    },
+    onSuccess: () => {
+      reset();
+    },
+    onError: (error:any) => {
+      console.log("Login error:", error.response?.data);
+    },
+  });
 
   const onSubmit = async (data: TSLoginSchema) => {
-    console.log("Form submitted successfully:", data);
+    loginMutation.mutate(data);
     reset();
   };
 
