@@ -1,6 +1,6 @@
 import headerlogo from "../assets/headerLogo.svg";
-import cancleIcon from "../assets/Icons/cancleIcon.svg";
 import Button from "../components/button/button";
+import CancleIcon from "../components/Icons/cancleIcon";
 import type { HeaderHamburgerModalPropsType } from "../types/headerHamburgerModalType";
 export default function HeaderHamburgerModal({
   setCheckHamburger,
@@ -10,7 +10,7 @@ export default function HeaderHamburgerModal({
       <div className="bg-white w-3/4 px-6 pt-6 pb-8 max-w-90 shadow-xs">
         <div className="flex items-center justify-between pb-5 border-b border-gray  ">
           <img src={headerlogo} alt="headerLogo" />
-          <Button  Img={cancleIcon}  onClick={() => setCheckHamburger(false)}/>
+          <Button  icon={CancleIcon}  onClick={() => setCheckHamburger(false)}/>
         </div>
         <p className="py-5 border-b border-gray font-family-inter font-semibold text-gray900 text-lg">
           Quizzes

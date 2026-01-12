@@ -1,9 +1,11 @@
 import logo from "../../assets/headerLogo.svg";
 import searchIcon from "../../assets/Icons/searchIcon.svg";
-import hamburgerIcon from "../../assets/Icons/hamburgerIcon.svg";
+// import hamburgerIcon from "../../assets/Icons/hamburgerIcon.svg";
 import { useState } from "react";
 import HeaderHamburgerModal from "../../modals/headerHamburgerModal";
 import Button from "../button/button";
+import HamburgerIcon from "../Icons/hamburgerIcon";
+import SearchIcon from "../Icons/searchIcon";
 
 export default function Header() {
   const [checkHamburger, setCheckHamburger] = useState(false);
@@ -21,10 +23,10 @@ export default function Header() {
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <img src={searchIcon} alt="searchIcon" />
+            <SearchIcon/>
             <input type="text" placeholder="Search" className="w-20" />
           </div>
-          <Button  Img={hamburgerIcon} onClick={() => setCheckHamburger(true)}/>
+          <Button icon={HamburgerIcon} onClick={() => setCheckHamburger(true)}/>
           <div className=" hidden lg:flex items-center gap-2.5">
             <Button text="Sign up" className="bg-black text-white py-3 px-7 rounded-sm font-family-raleway font-bold" />
             <Button text="Log in" className="text-purple font-family-raleway font-bold px-7" />
