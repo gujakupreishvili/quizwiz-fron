@@ -1,9 +1,6 @@
-import logo from "@/assets/headerLogo.svg";
 import { useState } from "react";
-import { HamburgerIcon, SearchIcon } from "../Icons";
+import { HamburgerIcon, SearchIcon ,  HeaderLogoIcon, Button,  } from "@/components";
 import { HeaderHamburgerModal } from "@/modals";
-import { Button } from "../button";
-
 
 
 export default function Header() {
@@ -15,7 +12,7 @@ export default function Header() {
       )}
       <div className="flex items-center justify-between border-b border-gray px-4 py-5 lg:px-24">
         <div className="flex items-center gap-1 lg:gap-15">
-          <img src={logo} alt="logo" />
+          <HeaderLogoIcon />
           <p className="hidden lg:flex text-darkSlate font-family-inter font-semibold text-sm">
             Quizzes
           </p>

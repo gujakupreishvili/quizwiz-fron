@@ -1,5 +1,4 @@
-import headerlogo from "@/assets/headerLogo.svg"
-import { Button, CancleIcon } from "@/components";
+import { Button, CancleIcon, HeaderLogoIcon,  } from "@/components";
 import type { HeaderHamburgerModalPropsType } from "@/types";
 
 export default function HeaderHamburgerModal({
@@ -9,7 +8,7 @@ export default function HeaderHamburgerModal({
     <div className="absolute h-screen bg-black/8 backdrop-blur-xs w-full ">
       <div className="bg-white w-3/4 px-6 pt-6 pb-8 max-w-90 shadow-xs">
         <div className="flex items-center justify-between pb-5 border-b border-gray  ">
-          <img src={headerlogo} alt="headerLogo" />
+          <HeaderLogoIcon />
           <Button  icon={CancleIcon}  onClick={() => setCheckHamburger(false)}/>
         </div>
         <p className="py-5 border-b border-gray font-family-inter font-semibold text-gray900 text-lg">

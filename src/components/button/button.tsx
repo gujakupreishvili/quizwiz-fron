@@ -18,7 +18,7 @@ export default function Button({
       className={`
          ${disabled ? "cursor-not-allowed opacity-70" : "cursor-pointer"}
         ${className}
-        ${isSelected ? "bg-[#E3E8EF]" : ""}
+        ${isSelected ? "bg-gray100" : ""}
       `}
     >
       {Icon && <Icon className={iconStyle} />}
