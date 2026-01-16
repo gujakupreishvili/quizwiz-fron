@@ -1,10 +1,10 @@
-import logo from "../../assets/headerLogo.svg";
-// import hamburgerIcon from "../../assets/Icons/hamburgerIcon.svg";
+import logo from "@/assets/headerLogo.svg";
 import { useState } from "react";
-import HeaderHamburgerModal from "../../modals/headerHamburgerModal";
-import Button from "../button/button";
-import HamburgerIcon from "../Icons/hamburgerIcon";
-import SearchIcon from "../Icons/searchIcon";
+import { HamburgerIcon, SearchIcon } from "../Icons";
+import { HeaderHamburgerModal } from "@/modals";
+import { Button } from "../button";
+
+
 
 export default function Header() {
   const [checkHamburger, setCheckHamburger] = useState(false);

@@ -1,4 +1,5 @@
-import type { ButtonType } from "../../types/buttonType";
+import type { ButtonType } from "@/types";
+
 
 export default function Button({
   text,

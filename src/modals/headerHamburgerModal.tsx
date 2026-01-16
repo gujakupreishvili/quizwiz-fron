@@ -1,7 +1,7 @@
-import headerlogo from "../assets/headerLogo.svg";
-import Button from "../components/button/button";
-import CancleIcon from "../components/Icons/cancleIcon";
-import type { HeaderHamburgerModalPropsType } from "../types/headerHamburgerModalType";
+import headerlogo from "@/assets/headerLogo.svg"
+import { Button, CancleIcon } from "@/components";
+import type { HeaderHamburgerModalPropsType } from "@/types";
+
 export default function HeaderHamburgerModal({
   setCheckHamburger,
 }: HeaderHamburgerModalPropsType) {
