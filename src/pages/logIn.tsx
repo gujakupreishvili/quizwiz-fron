@@ -28,6 +28,7 @@ export default function Login() {
     },
     onSuccess: () => {
       reset();
+      console.log("login succes")
     },
     onError: (error:any) => {
       console.log("Login error:", error.response?.data);

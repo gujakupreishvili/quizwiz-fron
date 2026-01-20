@@ -1,16 +1,6 @@
-import { useState } from "react";
-import type { FieldError, UseFormRegisterReturn } from "react-hook-form";
-import { AlertIcon, Button } from "@/components";
-
-type InputProps = {
-  label?: string;
-  type?: string;
-  className?: string;
-  placeholder?: string;
-  rightIcon?: React.ElementType | undefined;
-  register: UseFormRegisterReturn;
-  error?: FieldError;
-};
+import { AlertIcon, Button, Error } from "@/components";
+import type { InputType } from "@/types";
+import { usePasswordToggle } from "@/hook";
 
 export default function Input({
   label,
@@ -20,22 +10,14 @@ export default function Input({
   placeholder,
   register,
   error,
-}: InputProps) {
-  const [showPassword, setShowPassword] = useState(false);
-
-  const inputType =
-    type === "password" && rightIcon
-      ? showPassword
-        ? "text"
-        : "password"
-      : type;
-
+}: InputType) {
+  const { inputType, togglePassword } = usePasswordToggle(type);
   return (
     <label className="flex flex-col gap-1 text-sm w-full">
       {label && (
-        <span className="text-gray700 text-sm font-family-inter font-normal">
+        <p className="text-gray700 text-sm font-family-inter font-normal">
           {label}
-        </span>
+        </p>
       )}
 
       <div className="relative">
@@ -56,16 +38,14 @@ export default function Input({
           ) : (
             <Button
               type="button"
-              onClick={() => setShowPassword(!showPassword)}
+              onClick={togglePassword}
               className="absolute right-3 top-1/2 -translate-y-1/2"
               icon={rightIcon}
             />
           ))}
       </div>
 
-      {error && (
-        <span className="text-red500 text-xs mt-1">{error.message}</span>
-      )}
+      {error && <Error message={error.message} />}
     </label>
   );
 }
