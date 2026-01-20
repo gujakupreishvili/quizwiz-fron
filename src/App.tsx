@@ -1,12 +1,8 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import { Forgotpassword, Login, ResetPassword, SignUp } from "./pages";
+import { Route } from "@/routes";
 
-const router = createBrowserRouter([
-  { path: "/signUp", element: <SignUp /> },
-  { path: "/login", element: <Login /> },
-  { path: "/forgotPassword", element: <Forgotpassword /> },
-  { path: "/resetPassword", element: <ResetPassword /> },
-]);
+
+const router = createBrowserRouter(Route);
 function App() {
   return <RouterProvider router={router} />;
 }
