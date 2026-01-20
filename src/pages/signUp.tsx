@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { signUpSchema } from "../utils/validation/signUpValidationSchemat";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type z from "zod";
+import { EyeIcon, SignUpImg } from "@/components";
 type TSsignUpSchema = z.infer<typeof signUpSchema>;
 
 export default function SignUp() {
@@ -23,12 +24,12 @@ export default function SignUp() {
 
   return (
     <div className=" hidden lg:flex items-center h-screen">
-      <div className="bg-[#EAFAFE80] h-screen w-1/2">
-        <img src="/signUpImg.svg" alt="" />
+      <div className="bg-signUpbgColor h-screen w-1/2">
+       <SignUpImg />
       </div>
       <div className="w-1/2 flex flex-col ml-13.25">
         <p>back</p>
-        <h1 className="text-[30px] font-extrabold font-family-raleway text-black mb-10">
+        <h1 className="text-3xl font-extrabold font-family-raleway text-black mb-10">
           Create account
         </h1>
         <form
@@ -55,7 +56,7 @@ export default function SignUp() {
             label="Create Password"
             placeholder="must be 3 characters"
             type="password"
-            rightIcon={"/eyeIcon.svg"}
+            rightIcon={EyeIcon}
             error={errors.password}
           />
           <Input
@@ -63,7 +64,7 @@ export default function SignUp() {
             label="Confirm password"
             placeholder="must be 3 characters"
             type="password"
-            rightIcon={"/eyeIcon.svg"}
+            rightIcon={EyeIcon}
             error={errors.confirmPassword}
           />
           <button>Sig up</button>
@@ -71,7 +72,7 @@ export default function SignUp() {
         <h3 className="mt-9.5">
           Already have an account?{" "}
           <Link to="/login">
-            <span className="text-[#4B69FD]">Log in</span>
+            <span className="text-purple">Log in</span>
           </Link>
         </h3>
       </div>

@@ -9,9 +9,18 @@
   /*  */
   --color-gray:#F2F4F7;
   --color-gray900:#101828;
+  --color-gray700:#344054;
+  --color-gray500:#667085;
+  --color-gray300:#D0D5DD;
   --color-gray100:#E3E8EF;
   --color-black:#000000;
   --color-lightGray:#F6F6F7;
   --color-purple:#4B69FD;
+  --color-red300:#FDA29B;
   --color-darkSlate:#475467;
+  --color-indigo:#BCC7FF;
+  --color-red500:#F04438;
+  --color-pink100:#FCE7F1;
+  --color-yellow100:#FEF6E7;
+  --color-signUpbgColor:#EAFAFE80;
 }
