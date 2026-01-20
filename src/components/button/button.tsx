@@ -1,0 +1,27 @@
+import type { ButtonType } from "@/types";
+
+
+export default function Button({
+  text,
+  icon: Icon, 
+  className = "",
+  pTagStyle,
+  iconStyle,
+  isSelected = false,
+  onClick,
+  disabled = false,
+}: ButtonType) {
+  return (
+    <button
+      onClick={disabled ? undefined : onClick}
+      className={`
+         ${disabled ? "cursor-not-allowed opacity-70" : "cursor-pointer"}
+        ${className}
+        ${isSelected ? "bg-gray100" : ""}
+      `}
+    >
+      {Icon && <Icon className={iconStyle} />}
+      {text && <p className={pTagStyle}>{text}</p>}
+    </button>
+  );
+}
