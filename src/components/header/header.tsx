@@ -1,0 +1,36 @@
+import { useState } from "react";
+import { HamburgerIcon, SearchIcon ,  HeaderLogoIcon, Button,  } from "@/components";
+import { HeaderHamburgerModal } from "@/modals";
+
+
+export default function Header() {
+  const [checkHamburger, setCheckHamburger] = useState(false);
+  return (
+    <>
+      {checkHamburger && (
+        <HeaderHamburgerModal setCheckHamburger={setCheckHamburger} />
+      )}
+      <div className="flex items-center justify-between border-b border-gray px-4 py-5 lg:px-24">
+        <div className="flex items-center gap-1 lg:gap-15">
+          <HeaderLogoIcon />
+          <p className="hidden lg:flex text-darkSlate font-family-inter font-semibold text-sm">
+            Quizzes
+          </p>
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <SearchIcon/>
+            <input type="text" placeholder="Search" className="w-20" />
+          </div>
+          <div className="flex lg:hidden">
+          <Button icon={HamburgerIcon} onClick={() => setCheckHamburger(true)}/>
+          </div>
+          <div className=" hidden lg:flex items-center gap-2.5">
+            <Button text="Sign up" className="bg-black text-white py-3 px-7 rounded-sm font-family-raleway font-bold" />
+            <Button text="Log in" className="text-purple font-family-raleway font-bold px-7" />
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

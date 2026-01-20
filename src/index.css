@@ -3,6 +3,15 @@
 @import "tailwindcss";
 
 @theme {
+  /* fonts */
   --font-family-raleway: "Raleway", sans-serif;
   --font-family-inter: "Inter", sans-serif;
+  /*  */
+  --color-gray:#F2F4F7;
+  --color-gray900:#101828;
+  --color-gray100:#E3E8EF;
+  --color-black:#000000;
+  --color-lightGray:#F6F6F7;
+  --color-purple:#4B69FD;
+  --color-darkSlate:#475467;
 }
