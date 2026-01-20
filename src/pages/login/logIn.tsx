@@ -1,51 +1,15 @@
 import { Link } from "react-router-dom";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { axiosInstance } from "../../lib/axiosInstance";
-import { useMutation } from "@tanstack/react-query";
-import { EyeIcon,  Input,  LoginImg } from "@/components";
-import handShake from "@/assets/handShake.png"
-import type { TSLoginSchema } from "./types";
-import { loginSchema } from "@/utils/validation";
-
+import { EyeIcon, Input, LoginImg } from "@/components";
+import handShake from "@/assets/handShake.png";
+import { UseLogin } from "@/hook";
 
 export default function Login() {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-  } = useForm<TSLoginSchema>({
-    resolver: zodResolver(loginSchema),
-  });
-
-  const loginMutation = useMutation({
-    mutationFn: async (data: TSLoginSchema) => {
-      const res = await axiosInstance.post("/login", data);
-      return res.data;
-    },
-    onSuccess: () => {
-      reset();
-      console.log("login succes")
-    },
-    onError: (error:any) => {
-      console.log("Login error:", error.response?.data);
-    },
-  });
-
-  const onSubmit = async (data: TSLoginSchema) => {
-    loginMutation.mutate(data);
-    reset();
-  };
-
-  const onError = (errors: any) => {
-    console.log("Form validation failed:", errors);
-  };
+  const { onSubmit, handleSubmit,  register, errors } = UseLogin();
 
   return (
     <div className="hidden lg:flex items-center h-screen">
       <div className="bg-yellow100 h-screen w-1/2 flex items-center justify-center">
-      <LoginImg />
+        <LoginImg />
       </div>
       <div className="w-1/2 flex flex-col ml-13.25">
         <p>back</p>
@@ -53,11 +17,10 @@ export default function Login() {
           <h1 className="text-3xl font-extrabold font-family-raleway text-black">
             Hi, Welcome!
           </h1>
-          {/* <HandIcon /> */}
           <img src={handShake} className="w-7.5 h-7.5" alt="" />
         </div>
         <form
-          onSubmit={handleSubmit(onSubmit, onError)}
+          onSubmit={handleSubmit(onSubmit)}
           className="flex flex-col items-start max-w-106.5 gap-6"
         >
           <Input
