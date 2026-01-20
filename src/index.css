@@ -23,4 +23,7 @@
   --color-pink100:#FCE7F1;
   --color-yellow100:#FEF6E7;
   --color-signUpbgColor:#EAFAFE80;
+
+  /* rounded */
+  --rounded-10: 0.625rem;
 }
