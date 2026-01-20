@@ -1,15 +1,13 @@
 import { Link } from "react-router-dom";
-import Input from "../components/input/input";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { loginSchema } from "../utils/validation/loginValidationSchema";
-import type z from "zod";
-import { axiosInstance } from "../lib/axiosInstance";
+import { axiosInstance } from "../../lib/axiosInstance";
 import { useMutation } from "@tanstack/react-query";
-import { EyeIcon,  LoginImg } from "@/components";
+import { EyeIcon,  Input,  LoginImg } from "@/components";
 import handShake from "@/assets/handShake.png"
+import type { TSLoginSchema } from "./types";
+import { loginSchema } from "@/utils/validation";
 
-type TSLoginSchema = z.infer<typeof loginSchema>;
 
 export default function Login() {
   const {

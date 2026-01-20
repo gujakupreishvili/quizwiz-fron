@@ -1,10 +1,10 @@
 import { useForm } from "react-hook-form";
-import Input from "../components/input/input";
-import { forogotPasswordSchema } from "../utils/validation/forgotPasswordValidationSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type z from "zod";
-import { ForgotPasswordImg } from "@/components";
-type TSforgotPasswordSchema = z.infer<typeof forogotPasswordSchema>;
+import { ForgotPasswordImg, Input } from "@/components";
+import type { TSforgotPasswordSchema } from "./types";
+import { forogotPasswordSchema } from "@/utils/validation";
+
+
 export default function ForgotPassword() {
   const {
     register,

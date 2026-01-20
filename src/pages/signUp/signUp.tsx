@@ -1,11 +1,10 @@
 import { Link } from "react-router-dom";
-import Input from "../components/input/input";
 import { useForm } from "react-hook-form";
-import { signUpSchema } from "../utils/validation/signUpValidationSchemat";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type z from "zod";
-import { EyeIcon, SignUpImg } from "@/components";
-type TSsignUpSchema = z.infer<typeof signUpSchema>;
+import { EyeIcon, Input, SignUpImg } from "@/components";
+import { signUpSchema } from "@/utils/validation";
+import type { TSsignUpSchema } from "./types";
+
 
 export default function SignUp() {
   const {

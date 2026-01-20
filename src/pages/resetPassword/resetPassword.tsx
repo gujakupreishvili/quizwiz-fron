@@ -1,20 +1,20 @@
-import type z from "zod";
-import Input from "../components/input/input";
-import { resetPasswordSchema } from "../utils/validation/resetPasswordValidationSchema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { EyeIcon, ForgotPasswordImg } from "@/components";
-type TSresetPasswordSchem = z.infer<typeof resetPasswordSchema>;
+import { EyeIcon, ForgotPasswordImg, Input } from "@/components";
+import type { TSresetPasswordSchema } from "./types";
+import { resetPasswordSchema } from "@/utils/validation";
+
+
 export default function ResetPassword() {
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm<TSresetPasswordSchem>({
+  } = useForm<TSresetPasswordSchema>({
     resolver: zodResolver(resetPasswordSchema),
   });
-  const onSubmit = async (data: TSresetPasswordSchem) => {
+  const onSubmit = async (data: TSresetPasswordSchema) => {
     console.log("Form submitted successfully:", data);
     reset();
   };
