@@ -3,8 +3,7 @@ import type { ButtonType } from "@/types";
 
 export default function Button({
   text,
-  icon: Icon,
-  Img,
+  icon: Icon, 
   className = "",
   pTagStyle,
   iconStyle,
@@ -22,7 +21,6 @@ export default function Button({
       `}
     >
       {Icon && <Icon className={iconStyle} />}
-      {Img && <img src={Img} alt="button icon" />}
       {text && <p className={pTagStyle}>{text}</p>}
     </button>
   );
