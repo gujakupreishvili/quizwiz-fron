@@ -1,24 +1,10 @@
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { ForgotPasswordImg, Input } from "@/components";
-import type { TSforgotPasswordSchema } from "./types";
-import { forogotPasswordSchema } from "@/utils/validation";
+import { UseForgotPassword } from "@/hook/authHook/useForgotPassword";
+
 
 
 export default function ForgotPassword() {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-  } = useForm<TSforgotPasswordSchema>({
-    resolver: zodResolver(forogotPasswordSchema),
-  });
-
-  const onSubmit = async (data: TSforgotPasswordSchema) => {
-    console.log("Form submitted successfully:", data);
-    reset();
-  };
+  const {handleSubmit, onSubmit,register,errors} = UseForgotPassword()
   return (
     <div className=" hidden lg:flex items-center h-screen">
       <div className="bg-pink100 h-screen w-1/2 flex items-center justify-center">

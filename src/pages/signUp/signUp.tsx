@@ -1,26 +1,10 @@
 import { Link } from "react-router-dom";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { EyeIcon, Input, SignUpImg } from "@/components";
-import { signUpSchema } from "@/utils/validation";
-import type { TSsignUpSchema } from "./types";
+import { UseSignUp } from "@/hook/authHook/useSignUp";
 
 
 export default function SignUp() {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-  } = useForm<TSsignUpSchema>({
-    resolver: zodResolver(signUpSchema),
-  });
-
-  const onSubmit = (data: TSsignUpSchema) => {
-    console.log("Form submitted successfully:", data);
-    reset();
-  };
-
+   const {handleSubmit,onSubmit,register, errors} = UseSignUp()
   return (
     <div className=" hidden lg:flex items-center h-screen">
       <div className="bg-signUpbgColor h-screen w-1/2">
@@ -37,11 +21,11 @@ export default function SignUp() {
           className="flex flex-col items-start  max-w-106.5 gap-6"
         >
           <Input
-            register={register("userName")}
+            register={register("name")}
             label="Username"
             placeholder="Your username"
             type="text"
-            error={errors.userName}
+            error={errors.name}
           />
           <Input
             register={register("email")}

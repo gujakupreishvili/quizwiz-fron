@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const signUpSchema = z
   .object({
-    userName: z.string().min(1, "Username is required"),
+    name: z.string().min(1, "Username is required"),
 
     email: z
       .string()
