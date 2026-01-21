@@ -1,24 +1,26 @@
 import { Link } from "react-router-dom";
-import { EyeIcon, Input, SignUpImg } from "@/components";
+import { ArrowIconLeft, Button, EyeIcon, Input, SignUpImg } from "@/components";
 import { UseSignUp } from "@/hook/authHook/useSignUp";
 
-
 export default function SignUp() {
-   const {handleSubmit,onSubmit,register, errors} = UseSignUp()
+  const { handleSubmit, onSubmit, register, errors } = UseSignUp();
   return (
-    <div className=" hidden lg:flex items-center h-screen">
+    <div className=" hidden lg:flex items-start h-screen">
       <div className="bg-signUpbgColor h-screen w-1/2">
-       <SignUpImg />
+        <SignUpImg />
       </div>
       <div className="w-1/2 flex flex-col ml-13.25">
-        <p>back</p>
-        <h1 className="text-3xl font-extrabold font-family-raleway text-black mb-10">
+      <div className="flex items-center gap-2 mt-11 mb-8">
+        <ArrowIconLeft />
+        <p className="text-sm text-gray500 font-family-inter font-medium">Back</p>
+      </div>
+        <h1 className="text-3xl font-extrabold font-family-raleway text-black mb-10 pl-7.25">
           Create account
         </h1>
         <form
           onSubmit={handleSubmit(onSubmit)}
           action=""
-          className="flex flex-col items-start  max-w-106.5 gap-6"
+          className="flex flex-col items-start  max-w-106.5 gap-6 pl-7.25"
         >
           <Input
             register={register("name")}
@@ -50,9 +52,13 @@ export default function SignUp() {
             rightIcon={EyeIcon}
             error={errors.confirmPassword}
           />
-          <button>Sig up</button>
+          <Button
+            type="submit"
+            text="Register"
+            className="w-full bg-black text-white text-lg font-family-inter font-semibold py-3.5 rounded-[0.625rem]"
+          />
         </form>
-        <h3 className="mt-9.5">
+        <h3 className="mt-9.5 pl-7.25">
           Already have an account?{" "}
           <Link to="/login">
             <span className="text-purple">Log in</span>

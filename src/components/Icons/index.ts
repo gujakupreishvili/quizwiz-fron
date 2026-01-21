@@ -9,5 +9,6 @@ export {default as EyeIcon} from "./eyeIcon"
 export {default as ForgotPasswordImg} from "./forgotPasswordImg"
 export {default as LoginImg} from "./loginImg"
 export {default as SignUpImg} from "./signUpImg"
+export {default as ArrowIconLeft} from "./arrowLeftIcon"
 
 
