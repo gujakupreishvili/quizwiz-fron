@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
 import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 
 export const UseResetPassword = () => {
   const {
@@ -23,10 +24,10 @@ export const UseResetPassword = () => {
     },
     onSuccess: () => {
       reset();
-      console.log("send link Success");
+      toast.success("Change password Success");
     },
     onError: (error: AxiosError<ErrorType>) => {
-      console.log("Forgot Password Error:", error.response?.data.message);
+      toast.error(error.response?.data.message || "Something went wrong");
     },
   });
 

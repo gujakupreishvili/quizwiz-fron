@@ -6,6 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import type { AxiosError } from "axios";
 import type { ErrorType } from "@/types";
+import { toast } from "react-toastify";
 
 
 
@@ -26,10 +27,10 @@ export const UseLogin = () => {
     },
     onSuccess: () => {
       reset();
-      console.log("login success");
+      toast.success("Login successful!");
     },
     onError: (error: AxiosError<ErrorType>) => {
-      console.log("Login error:", error.response?.data.message);
+      toast.error(error.response?.data.message || "Something went wrong");
     },
   });
 

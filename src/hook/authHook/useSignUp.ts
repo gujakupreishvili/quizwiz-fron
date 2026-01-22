@@ -7,6 +7,7 @@ import { useMutation } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 export const UseSignUp = () => {
   const {
@@ -25,11 +26,11 @@ export const UseSignUp = () => {
     },
     onSuccess: () => {
       reset()
+      toast.success("SignUp Success");
       navigate('/login')
-      console.log("SignUp Success")
     },
     onError: (error: AxiosError<ErrorType>) => {
-      console.log("signUp Error:", error.response?.data.message)
+      toast.error(error.response?.data.message || "Something went wrong");
     }
   })
 
