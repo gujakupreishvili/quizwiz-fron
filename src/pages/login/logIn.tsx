@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowIconLeft, Button, EyeIcon, Input, LoginImg } from "@/components";
 import handShake from "@/assets/handShake.png";
-import { UseLogin } from "@/hook";
+import { useLogin } from "@/hook";
 
 export default function Login() {
-  const { onSubmit, handleSubmit,  register, errors } = UseLogin();
+  const { onSubmit, handleSubmit,  register, errors } = useLogin();
 
   return (
     <div className="hidden lg:flex items-start h-screen">

@@ -10,7 +10,7 @@ import { toast } from "react-toastify";
 
 
 
-export const UseLogin = () => {
+export const useLogin = () => {
   const {
     register,
     handleSubmit,

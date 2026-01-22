@@ -1,10 +1,10 @@
 import { ArrowIconLeft, Button, ForgotPasswordImg, Input } from "@/components";
-import { UseForgotPassword } from "@/hook/authHook/useForgotPassword";
+import { useForgotPassword } from "@/hook/authHook/useForgotPassword";
 
 
 
 export default function ForgotPassword() {
-  const {handleSubmit, onSubmit,register,errors} = UseForgotPassword()
+  const {handleSubmit, onSubmit,register,errors} = useForgotPassword()
   return (
     <div className=" hidden lg:flex items-start h-screen">
       <div className="bg-pink100 h-screen w-1/2 flex items-center justify-center">

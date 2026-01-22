@@ -7,7 +7,7 @@ import type { AxiosError } from "axios";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 
-export const UseForgotPassword = () => {
+export const useForgotPassword = () => {
   const {
     register,
     handleSubmit,

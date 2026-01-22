@@ -1,10 +1,10 @@
 import { EyeIcon, ForgotPasswordImg, Input } from "@/components";
-import { UseResetPassword } from "@/hook/authHook/useResetPassword";
+import { useResetPassword } from "@/hook/authHook/useResetPassword";
 
 
 
 export default function ResetPassword() {
-  const {handleSubmit,onSubmit, errors, register} = UseResetPassword()
+  const {handleSubmit,onSubmit, errors, register} = useResetPassword()
  
   return (
     <div className=" hidden lg:flex items-center h-screen">

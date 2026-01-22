@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowIconLeft, Button, EyeIcon, Input, SignUpImg } from "@/components";
-import { UseSignUp } from "@/hook/authHook/useSignUp";
+import { useSignUp } from "@/hook/authHook/useSignUp";
 
 export default function SignUp() {
-  const { handleSubmit, onSubmit, register, errors } = UseSignUp();
+  const { handleSubmit, onSubmit, register, errors } = useSignUp();
   return (
     <div className=" hidden lg:flex items-start h-screen">
       <div className="bg-signUpbgColor h-screen w-1/2">
