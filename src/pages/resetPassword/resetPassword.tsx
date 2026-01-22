@@ -1,15 +1,11 @@
-import { EyeIcon, ForgotPasswordImg, Input } from "@/components";
-import { useResetPassword } from "@/hook/authHook/useResetPassword";
-
-
+import { ForgotPasswordImg } from "@/components";
+import ResetPasswordForm from "@/components/forms/resetPasswordForm";
 
 export default function ResetPassword() {
-  const {handleSubmit,onSubmit, errors, register} = useResetPassword()
- 
   return (
     <div className=" hidden lg:flex items-center h-screen">
       <div className="bg-pink100 h-screen w-1/2 flex items-center justify-center">
-      <ForgotPasswordImg />
+        <ForgotPasswordImg />
       </div>
       <div className="w-1/2 flex flex-col ml-13.25">
         <p>back</p>
@@ -19,28 +15,7 @@ export default function ResetPassword() {
           </h1>
           <p>Please type something you’ll remember</p>
         </div>
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="flex flex-col items-start  max-w-106.5 gap-6"
-        >
-          <Input
-            register={register("password")}
-            label="New Password"
-            placeholder="must be 3 characters"
-            type="password"
-            rightIcon={EyeIcon}
-            error={errors.password}
-          />
-          <Input
-            register={register("confirmPassword")}
-            label="Confrim Password"
-            placeholder="repaet password"
-            type="password"
-            rightIcon={EyeIcon}
-            error={errors.confirmPassword}
-          />
-          <button>reset</button>
-        </form>
+        <ResetPasswordForm />
       </div>
     </div>
   );
