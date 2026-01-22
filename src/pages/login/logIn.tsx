@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowIconLeft, LoginImg } from "@/components";
-import handShake from "@/assets/handShake.png";
+import { ArrowIconLeft, LoginImg, ShakeIcon } from "@/components";
 import LoginForm from "@/components/forms/loginForm";
 
 export default function Login() {
@@ -20,7 +19,7 @@ export default function Login() {
           <h1 className="text-3xl font-extrabold font-family-raleway text-black">
             Hi, Welcome!
           </h1>
-          <img src={handShake} className="w-7.5 h-7.5" alt="" />
+          <ShakeIcon />
         </div>
         <LoginForm />
         <h3 className="mt-9.5 pl-7.25">
