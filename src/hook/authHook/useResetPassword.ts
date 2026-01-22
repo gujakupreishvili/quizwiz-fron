@@ -1,5 +1,5 @@
-import { axiosInstance } from "@/lib/axiosInstance";
 import type { TSresetPasswordSchema } from "@/pages/resetPassword/types";
+import { resetPasswordRequest } from "@/services/resetPasswordRequest";
 import type { ErrorType } from "@/types";
 import { resetPasswordSchema } from "@/utils/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -18,10 +18,7 @@ export const useResetPassword = () => {
     resolver: zodResolver(resetPasswordSchema),
   });
   const ForgotPasswordMutation = useMutation({
-    mutationFn: async (data: TSresetPasswordSchema) => {
-      const res = await axiosInstance.post("/reset-password", data);
-      return res.data;
-    },
+    mutationFn: resetPasswordRequest,
     onSuccess: () => {
       reset();
       toast.success("Change password Success");

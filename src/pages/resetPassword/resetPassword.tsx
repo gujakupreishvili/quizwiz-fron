@@ -21,7 +21,6 @@ export default function ResetPassword() {
         </div>
         <form
           onSubmit={handleSubmit(onSubmit)}
-          action=""
           className="flex flex-col items-start  max-w-106.5 gap-6"
         >
           <Input

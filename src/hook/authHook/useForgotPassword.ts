@@ -1,5 +1,6 @@
-import { axiosInstance } from "@/lib/axiosInstance";
-import type { ErrorType, TSforgotPasswordSchema } from "@/types";
+import type { TSforgotPasswordSchema } from "@/pages/forgotPassword/types";
+import { forgotPasswordRequest } from "@/services/forgotPasswordRequest";
+import type { ErrorType } from "@/types";
 import { forogotPasswordSchema } from "@/utils/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
@@ -18,10 +19,7 @@ export const useForgotPassword = () => {
   });
 
   const ForgotPasswordMutation = useMutation({
-    mutationFn: async (data: TSforgotPasswordSchema) => {
-      const res = await axiosInstance.post("/forgot-password", data);
-      return res.data;
-    },
+    mutationFn: forgotPasswordRequest,
     onSuccess: () => {
       reset();
       toast.success("send link Success");

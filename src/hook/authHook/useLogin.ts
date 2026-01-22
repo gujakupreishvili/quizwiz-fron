@@ -1,4 +1,3 @@
-import { axiosInstance } from "@/lib/axiosInstance";
 import type { TSLoginSchema } from "@/pages/login/types";
 import { loginSchema } from "@/utils/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -7,6 +6,7 @@ import { useForm } from "react-hook-form";
 import type { AxiosError } from "axios";
 import type { ErrorType } from "@/types";
 import { toast } from "react-toastify";
+import { loginRequest } from "@/services/loginRequest";
 
 
 
@@ -21,10 +21,7 @@ export const useLogin = () => {
   });
 
   const loginMutation = useMutation({
-    mutationFn: async (data: TSLoginSchema) => {
-      const res = await axiosInstance.post("/login", data);
-      return res.data;
-    },
+    mutationFn: loginRequest,
     onSuccess: () => {
       reset();
       toast.success("Login successful!");
@@ -35,6 +32,7 @@ export const useLogin = () => {
   });
 
   const onSubmit = (data: TSLoginSchema) => {
+    console.log("SUBMIT DATA 👉", data);
     loginMutation.mutate(data);
   };
 

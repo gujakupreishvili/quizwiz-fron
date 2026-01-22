@@ -1,5 +1,6 @@
-import { axiosInstance } from "@/lib/axiosInstance";
+import { ROUTES } from "@/config";
 import type { TSsignUpSchema } from "@/pages/signUp/types";
+import { signUpRequest } from "@/services/signUpRequest";
 import type { ErrorType } from "@/types";
 import { signUpSchema } from "@/utils/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -20,14 +21,11 @@ export const useSignUp = () => {
   });
   const navigate =useNavigate()
   const SignUpMutation = useMutation({
-    mutationFn: async (data: TSsignUpSchema) => {
-      const res = await axiosInstance.post("/register", data);
-      return res.data
-    },
+    mutationFn:signUpRequest,
     onSuccess: () => {
       reset()
       toast.success("SignUp Success");
-      navigate('/login')
+      navigate(ROUTES.LOGIN)
     },
     onError: (error: AxiosError<ErrorType>) => {
       toast.error(error.response?.data.message || "Something went wrong");
