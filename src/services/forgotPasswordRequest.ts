@@ -3,5 +3,5 @@ import type { TSforgotPasswordSchema } from "@/pages/forgotPassword/types";
 import type { AxiosResponse } from "axios";
 
 export const forgotPasswordRequest = (data: TSforgotPasswordSchema): Promise<AxiosResponse> => {
-  return axiosInstance.post("/forgot-password", data);
+  return axiosInstance.post("/api/forgot-password", data);
 };

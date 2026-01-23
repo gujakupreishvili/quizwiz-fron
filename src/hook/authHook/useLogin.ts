@@ -32,7 +32,6 @@ export const useLogin = () => {
   });
 
   const onSubmit = (data: TSLoginSchema) => {
-    console.log("SUBMIT DATA 👉", data);
     loginMutation.mutate(data);
   };
 
