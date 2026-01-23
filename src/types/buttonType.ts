@@ -7,4 +7,5 @@ export type ButtonType ={
   isSelected?: boolean;
   onClick?: () => void;
   disabled?: boolean;
+  type: "button" | "submit" | "reset";
 }

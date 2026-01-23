@@ -1,9 +1,9 @@
 import type { ButtonType } from "@/types";
 
-
 export default function Button({
+  type = "button",
   text,
-  icon: Icon, 
+  icon: Icon,
   className = "",
   pTagStyle,
   iconStyle,
@@ -13,6 +13,7 @@ export default function Button({
 }: ButtonType) {
   return (
     <button
+      type={type}
       onClick={disabled ? undefined : onClick}
       className={`
          ${disabled ? "cursor-not-allowed opacity-70" : "cursor-pointer"}

@@ -1,9 +1,27 @@
-import Header from "./components/header/header"
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { Route } from "@/routes";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+const router = createBrowserRouter(Route);
 
 function App() {
   return (
-    <Header />
-  )
+    <>
+      <RouterProvider router={router} />
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
+    </>
+  );
 }
 
-export default App
+export default App;
