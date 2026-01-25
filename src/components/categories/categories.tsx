@@ -4,8 +4,8 @@ import { useCategoriesSelect } from "./useCategoriesSelect";
 
 export default function Categories() {
   const { data } = useAllCategories();
-  const { checkedCategories, setCheckedCategories, toogleCategory } =
-    useCategoriesSelect();
+  const {checkedCategories, setCheckedCategories,toogleCategory} = useCategoriesSelect()
+
 
   return (
     <div className="px-4 lg:px-24">
@@ -20,12 +20,12 @@ export default function Categories() {
         </p>
 
         {data?.data.map((category: CategoriesType) => {
-          const isActive = checkedCategories.includes(category.name);
+          const isActive = checkedCategories.includes(category.id);
 
           return (
             <p
               key={category.id}
-              onClick={() => toogleCategory(category.name)}
+              onClick={() => toogleCategory(category.id)}
               className={`cursor-pointer h-full transition-all ${
                 isActive ? "border-b-2 border-black" : ""
               }`}

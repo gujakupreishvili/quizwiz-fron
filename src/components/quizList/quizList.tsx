@@ -20,7 +20,7 @@ export default function QuizList() {
   return (
     <>
     <Categories />
-      <div className="flex flex-wrap justify-center gap-6">
+      <div className="flex flex-wrap justify-center gap-6 mt-3 lg:mt-12">
         {data?.data?.map((quiz: quizListType) => (
           <div className=" shadow-soft mt-3 w-[93%] max-w-98.5 flex flex-col items-center">
             <img

@@ -1,17 +1,38 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 export const useCategoriesSelect = () => {
-  const [checkedCategories, setCheckedCategories] = useState<string[]>([]);
-  const toogleCategory = (categoryName: string) => {
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const initialCategories =
+    searchParams
+      .get("categories")
+      ?.split(",")
+      .map(Number)
+      .filter(Boolean) || [];
+
+  const [checkedCategories, setCheckedCategories] =
+    useState<number[]>(initialCategories);
+
+  const toogleCategory = (categoryId: number) => {
     setCheckedCategories((prev) =>
-      prev.includes(categoryName)
-        ? prev.filter((name) => name !== categoryName)
-        : [...prev, categoryName]
+      prev.includes(categoryId)
+        ? prev.filter((id) => id !== categoryId)
+        : [...prev, categoryId]
     );
   };
-  return{
+
+  useEffect(() => {
+    if (checkedCategories.length > 0) {
+      setSearchParams({ categories: checkedCategories.join(",") });
+    } else {
+      setSearchParams({});
+    }
+  }, [checkedCategories, setSearchParams]);
+
+  return {
     checkedCategories,
     setCheckedCategories,
-    toogleCategory
-  }
+    toogleCategory,
+  };
 };
