@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -7,23 +7,28 @@
   --font-family-raleway: "Raleway", sans-serif;
   --font-family-inter: "Inter", sans-serif;
   /*  */
-  --color-gray:#F2F4F7;
-  --color-gray900:#101828;
-  --color-gray700:#344054;
-  --color-gray500:#667085;
-  --color-gray300:#D0D5DD;
-  --color-gray100:#E3E8EF;
-  --color-black:#000000;
-  --color-lightGray:#F6F6F7;
-  --color-purple:#4B69FD;
-  --color-red300:#FDA29B;
-  --color-darkSlate:#475467;
-  --color-indigo:#BCC7FF;
-  --color-red500:#F04438;
-  --color-pink100:#FCE7F1;
-  --color-yellow100:#FEF6E7;
-  --color-signUpbgColor:#EAFAFE80;
+  --color-gray: #f2f4f7;
+  --color-gray900: #101828;
+  --color-gray700: #344054;
+  --color-gray500: #667085;
+  --color-gray300: #d0d5dd;
+  --color-gray100: #e3e8ef;
+  --color-black: #000000;
+  --color-lightGray: #f6f6f7;
+  --color-purple: #4b69fd;
+  --color-red300: #fda29b;
+  --color-darkSlate: #475467;
+  --color-indigo: #bcc7ff;
+  --color-red500: #f04438;
+  --color-pink100: #fce7f1;
+  --color-yellow100: #fef6e7;
+  --color-purple50: #f4ebff;
+  --color-red50: #fce7f6;
+  --color-signUpbgColor: #eafafe80;
 
   /* rounded */
   --rounded-10: 0.625rem;
+  /* shadow */
+  --shadow-soft: 0px 4px 6px -2px rgba(16, 24, 40, 0.03),
+    0px 12px 16px -4px rgba(16, 24, 40, 0.08);
 }

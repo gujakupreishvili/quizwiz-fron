@@ -12,4 +12,9 @@ export {default as SignUpImg} from "./signUpImg"
 export {default as ArrowIconLeft} from "./arrowLeftIcon"
 export {default as HandShakeIcon} from "./handshakeIcon"
 
+// QuizIcons
+export {default as BadgeIcon} from "./badgeIcon"
+export {default as LampIcon} from "./lampIcon"
+export {default as DiplomaIcon} from "./diplomaIcon"
+
 
