@@ -9,7 +9,7 @@ export const useWindowCheck = () => {
     if (window.innerWidth < 1024) {
       navigate(`/filters${location.search}`);
     } else {
-      setIsModalOpen(true);
+      setIsModalOpen(!isModalOpen);
     }
   };
 
