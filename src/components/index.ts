@@ -12,3 +12,4 @@ export * from "./filterLevels";
 export * from "./filterSort";
 export * from "./filtertoggle";
 export * from "./fillterButtons.tsx";
+export * from "./filterInput"
