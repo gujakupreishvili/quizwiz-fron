@@ -5,11 +5,8 @@ export const useCategoriesSelect = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const initialCategories =
-    searchParams
-      .get("categories")
-      ?.split(",")
-      .map(Number)
-      .filter(Boolean) || [];
+    searchParams.get("categories")?.split(",").map(Number).filter(Boolean) ||
+    [];
 
   const [checkedCategories, setCheckedCategories] =
     useState<number[]>(initialCategories);
@@ -23,11 +20,19 @@ export const useCategoriesSelect = () => {
   };
 
   useEffect(() => {
-    if (checkedCategories.length > 0) {
-      setSearchParams({ categories: checkedCategories.join(",") });
-    } else {
-      setSearchParams({});
-    }
+    setSearchParams(
+      (prev) => {
+        const newParams = new URLSearchParams(prev);
+        newParams.delete("categories");
+
+        if (checkedCategories.length > 0) {
+          newParams.set("categories", checkedCategories.join(","));
+        }
+
+        return newParams;
+      },
+      { replace: true }
+    );
   }, [checkedCategories, setSearchParams]);
 
   return {

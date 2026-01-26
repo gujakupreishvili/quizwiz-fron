@@ -1,6 +1,7 @@
 import { useAllCategories } from "@/hook";
 import type { CategoriesType } from "./categoriesType";
 import { useCategoriesSelect } from "./useCategoriesSelect";
+import { Filter } from "@/components";
 
 export default function Categories() {
   const { data } = useAllCategories();
@@ -8,12 +9,12 @@ export default function Categories() {
 
 
   return (
-    <div className="px-4 lg:px-24">
-      <div className="flex items-center gap-4 mt-7 h-9.5 border-b border-gray200">
+    <div className="px-4 lg:px-24 flex flex-col lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex items-center gap-4 mt-7 h-9.5 border-b border-gray200 lg:w-[90%]">
         <p
           onClick={() => setCheckedCategories([])}
-          className={`cursor-pointer h-full transition-all ${
-            checkedCategories.length === 0 ? "border-b-2 border-black" : ""
+          className={`cursor-pointer h-full transition-all text-sm font-family-inter font-semibold ${
+            checkedCategories.length === 0 ? "border-b-2 border-black text-black" : "text-gray500"
           }`}
         >
           All Quizzes
@@ -26,8 +27,8 @@ export default function Categories() {
             <p
               key={category.id}
               onClick={() => toogleCategory(category.id)}
-              className={`cursor-pointer h-full transition-all ${
-                isActive ? "border-b-2 border-black" : ""
+              className={`cursor-pointer h-full transition-all text-sm font-family-inter font-semibold ${
+                isActive ? "border-b-2 border-black text-black" : "text-gray500"
               }`}
             >
               {category.name}
@@ -35,6 +36,7 @@ export default function Categories() {
           );
         })}
       </div>
+      <Filter />
     </div>
   );
 }
