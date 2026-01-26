@@ -6,7 +6,7 @@ import {
   FilterLevels,
   FilterSort,
   FilterToggle,
-  SettingsIcon,
+  WhiteSettingIcon,
 } from "@/components";
 import { useFilter } from "@/hook/filterHook";
 
@@ -23,7 +23,7 @@ export default function FilterModal() {
     <div className=" hidden lg:flex flex-col absolute right-25 -bottom-115 w-[70%] bg-white border border-black rounded-xl p-4 ">
       <div className="pb-4 bg-lightGray w-full rounded-xl py-4 pl-4 pr-7 flex items-center gap-4">
         <Button
-          icon={SettingsIcon}
+          icon={WhiteSettingIcon}
           type="button"
           text="Filter"
           className="bg-black border border-gray500 text-white text-sm  font-family-inter font-normal rounded-lg px-3 py-2 flex items-center gap-2"

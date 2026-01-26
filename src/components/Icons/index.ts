@@ -23,3 +23,4 @@ export { default as ArrowDownIcon } from "./arrowDownIcon";
 export { default as ArrowUpIcon } from "./arrowUpIcon";
 export { default as SortignDownIcon } from "./sortingDownIcon";
 export { default as SortingUpIcon } from "./sortingUpIcon";
+export { default as WhiteSettingIcon } from "./whiteSettingIcon";
