@@ -10,7 +10,7 @@ export default function FilterLevels({ selectedLevels, onToggle }: LevelsProps) 
   const { data } = useAllLevels();
 
   return (
-    <div className="px-5 border-b border-gray300">
+    <div className="px-5 border-b border-gray300 lg:px-0 lg:mx-4">
       <h3 className="mt-5 mb-4 text-sm font-family-inter font-semibold text-gray900">
         levels
       </h3>
@@ -23,8 +23,8 @@ export default function FilterLevels({ selectedLevels, onToggle }: LevelsProps) 
               key={level.id}
               onClick={() => onToggle(level.id)}
               style={{ backgroundColor: level.color }}
-              className={`px-5 py-3 rounded-2xl cursor-pointer transition-opacity ${
-                isSelected ? "opacity-100 ring-2 ring-gray900" : "opacity-50"
+              className={`px-5 py-3 lg:py-2 rounded-2xl cursor-pointer transition-opacity ${
+                isSelected ? "opacity-100 border border-gray300" : "opacity-50"
               }`}
             >
               <p className="text-sm font-family-inter font-medium">

@@ -9,7 +9,7 @@ export default function FilterCategories({
   const { data } = useAllCategories();
 
   return (
-    <div className="px-5">
+    <div className="px-5 lg:pb-4">
       <h3 className="mt-5 mb-4 text-sm font-semibold text-gray900">
         Categories
       </h3>
