@@ -4,4 +4,5 @@ export const ROUTES = {
   FORGOTPASSWORD: "/forgotPassword",
   RESETPASSWORD: "/resetPassword",
   HOME: "/",
+  FILTER: "/filters",
 };
