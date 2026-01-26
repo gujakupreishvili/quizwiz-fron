@@ -1,20 +1,25 @@
-export { default as CancleIcon} from "./cancleIcon"
-export { default as HamburgerIcon} from "./hamburgerIcon"
-export { default as SearchIcon} from "./searchIcon"
-export {default as HeaderLogoIcon} from './headerLogoIcon'
+export { default as CancleIcon } from "./cancleIcon";
+export { default as HamburgerIcon } from "./hamburgerIcon";
+export { default as SearchIcon } from "./searchIcon";
+export { default as HeaderLogoIcon } from "./headerLogoIcon";
 
 //authIcons
-export {default as AlertIcon} from "./alertIcon"
-export {default as EyeIcon} from "./eyeIcon"
-export {default as ForgotPasswordImg} from "./forgotPasswordImg"
-export {default as LoginImg} from "./loginImg"
-export {default as SignUpImg} from "./signUpImg"
-export {default as ArrowIconLeft} from "./arrowLeftIcon"
-export {default as HandShakeIcon} from "./handshakeIcon"
+export { default as AlertIcon } from "./alertIcon";
+export { default as EyeIcon } from "./eyeIcon";
+export { default as ForgotPasswordImg } from "./forgotPasswordImg";
+export { default as LoginImg } from "./loginImg";
+export { default as SignUpImg } from "./signUpImg";
+export { default as ArrowIconLeft } from "./arrowLeftIcon";
+export { default as HandShakeIcon } from "./handshakeIcon";
 
 // QuizIcons
-export {default as BadgeIcon} from "./badgeIcon"
-export {default as LampIcon} from "./lampIcon"
-export {default as DiplomaIcon} from "./diplomaIcon"
+export { default as BadgeIcon } from "./badgeIcon";
+export { default as LampIcon } from "./lampIcon";
+export { default as DiplomaIcon } from "./diplomaIcon";
 
-
+// filterIcons
+export { default as SettingsIcon } from "./settingsIcon";
+export { default as ArrowDownIcon } from "./arrowDownIcon";
+export { default as ArrowUpIcon } from "./arrowUpIcon";
+export { default as SortignDownIcon } from "./sortingDownIcon";
+export { default as SortingUpIcon } from "./sortingUpIcon";
