@@ -1,11 +1,8 @@
 import { SettingsIcon } from "@/components";
 import { useFilterCount } from "./useFilterCount";
+import type { FilterType } from "./filterType";
 
-interface FilterProps {
-  click: () => void;
-}
-
-export default function Filter({ click }: FilterProps) {
+export default function Filter({ click }: FilterType) {
   const { count } = useFilterCount();
   console.log(count);
   return (
