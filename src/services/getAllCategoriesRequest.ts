@@ -1,5 +1,5 @@
 import { axiosInstance } from "@/lib/axiosInstance";
 
-export const getAllCategories = () => {
+export const getAllCategoriesRequest = () => {
   return axiosInstance.get("api/categories");
 };
