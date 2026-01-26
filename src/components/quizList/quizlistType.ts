@@ -1,7 +1,7 @@
 export type quizListType = {
   id: number;
   title: string;
-  image: string | null;
+  image: string;
 
   categories: string[];   // კატეგორიების სახელები
   difficulty: string;     // მაგალითად "Hard"

@@ -9,7 +9,6 @@ import { Categories } from "../categories";
 
 export default function QuizList() {
   const { data, isLoading } = useAllQuiz();
-  console.log(data?.data);
   if (isLoading) {
     return (
       <div className="h-screen w-full flex items-center justify-center">
@@ -22,10 +21,10 @@ export default function QuizList() {
     <Categories />
       <div className="flex flex-wrap justify-center gap-6 mt-3 lg:mt-12">
         {data?.data?.map((quiz: quizListType) => (
-          <div className=" shadow-soft mt-3 w-[93%] max-w-98.5 flex flex-col items-center">
+          <div key={quiz.id} className=" shadow-soft mt-3 w-[93%] max-w-98.5 flex flex-col items-center">
             <img
               className="w-86.5 h-60 object-cover mt-6"
-              src={quiz.image || ""}
+              src={quiz.image}
               alt="Quiz image"
             />
             <div className="flex flex-col px-7 py-8">
