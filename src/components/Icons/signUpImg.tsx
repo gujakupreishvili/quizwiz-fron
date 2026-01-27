@@ -1,4 +1,4 @@
-export default function signUpImg() {
+export default function SignUpImg() {
   return (
     <svg
       width="522"

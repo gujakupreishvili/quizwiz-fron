@@ -3,4 +3,6 @@ export const ROUTES = {
   SIGNUP: "/signUp",
   FORGOTPASSWORD: "/forgotPassword",
   RESETPASSWORD: "/resetPassword",
+  HOME: "/",
+  FILTER: "/filters",
 };

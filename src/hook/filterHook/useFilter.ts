@@ -1,0 +1,80 @@
+import { useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import type { FilterRecord } from "./filterHookType";
+import {
+  filtersToSearchParams,
+  getInitialFilters,
+  hasFilterChanges,
+  parseFiltersFromUrl,
+  toggleArrayValue,
+} from "./filterUtils/parseFiltersFromUrl";
+
+export const useFilter = () => {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+
+  const [filters, setFilters] = useState<FilterRecord>(() =>
+    getInitialFilters(searchParams)
+  );
+
+  const toggleArrayFilter = (filterKey: string, id: number) => {
+    setFilters((prev) => {
+      const currentArray = (prev[filterKey] as number[]) || [];
+      return {
+        ...prev,
+        [filterKey]: toggleArrayValue(currentArray, id),
+      };
+    });
+  };
+
+  const toggleBooleanFilter = (filterKey: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      [filterKey]: !prev[filterKey],
+    }));
+  };
+
+  const setStringFilter = (filterKey: string, value: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      [filterKey]: prev[filterKey] === value ? "" : value,
+    }));
+  };
+
+  const toggleFilter = (filterKey: string, id?: number) => {
+    if (id !== undefined) {
+      toggleArrayFilter(filterKey, id);
+    } else {
+      toggleBooleanFilter(filterKey);
+    }
+  };
+
+  const clearAll = () => {
+    setFilters({
+      categories: [],
+      levels: [],
+    });
+    console.log("object");
+  };
+
+  const applyFilters = () => {
+    const params = filtersToSearchParams(filters);
+    navigate(params.toString() ? `/?${params}` : "/");
+  };
+
+  const hasChanges = hasFilterChanges(
+    filters,
+    parseFiltersFromUrl(searchParams)
+  );
+
+  return {
+    filters,
+    toggleFilter,
+    toggleArrayFilter,
+    toggleBooleanFilter,
+    setStringFilter,
+    clearAll,
+    applyFilters,
+    hasChanges,
+  };
+};
