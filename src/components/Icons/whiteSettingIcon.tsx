@@ -1,4 +1,4 @@
-export default function whiteSettingIcon() {
+export default function WhiteSettingIcon() {
   return (
     <svg
       width="12"

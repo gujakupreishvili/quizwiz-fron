@@ -1,4 +1,4 @@
-export default function arrowLeftIcon() {
+export default function ArrowLeftIcon() {
   return (
     <svg
       width="5"
