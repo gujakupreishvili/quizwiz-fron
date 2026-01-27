@@ -3,12 +3,13 @@ import { useQuery } from "@tanstack/react-query";
 
 import { useMemo } from "react";
 import { getAllQuizRequest } from "@/services/getAllQuizRequest";
+import type { FilterResult } from "./quizHookType";
 
 export const useAllQuiz = () => {
   const [searchParams] = useSearchParams();
 
   const filters = useMemo(() => {
-    const result: Record<string, string | number[] | boolean> = {};
+    const result: FilterResult = {};
 
     searchParams.forEach((value, key) => {
       switch (key) {

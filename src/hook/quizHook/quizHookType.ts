@@ -1,0 +1,1 @@
+export type FilterResult = Record<string, string | number[] | boolean>;

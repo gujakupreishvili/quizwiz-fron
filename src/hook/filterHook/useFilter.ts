@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import type { FilterRecord} from "./filterHookType";
 
-type FilterValue = number[] | boolean | string;
+
 
 export const useFilter = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const getFiltersFromUrl = () => {
-    const result: Record<string, FilterValue> = {};
+    const result: FilterRecord = {};
     searchParams.forEach((value, key) => {
       switch (key) {
         case "my_quizzes":
@@ -36,7 +37,7 @@ export const useFilter = () => {
     return result;
   };
 
-  const [filters, setFilters] = useState<Record<string, FilterValue>>(() => ({
+  const [filters, setFilters] = useState<FilterRecord>(() => ({
     categories: [],
     levels: [],
     ...getFiltersFromUrl(),
