@@ -1,16 +1,13 @@
-import { useAllLevels } from "@/hook/quizHook/useAllLevels";
 import type { LevelsType } from "@/types";
 import type { FilterLevelsProps } from "./filterLevelsType";
-import { useSearchFilter } from "@/hook/filterHook";
+import { useFilteredLevels } from "@/hook/filterHook";
 
 export default function FilterLevels({
   selectedLevels,
   onToggle,
   searchText = "",
 }: FilterLevelsProps) {
-  const { data } = useAllLevels();
-  const { filteredItems: filteredLevels, isEmpty } =
-    useSearchFilter<LevelsType>(data?.data, searchText);
+  const { levels, isEmpty } = useFilteredLevels(searchText);
 
   if (isEmpty) {
     return (
@@ -26,7 +23,7 @@ export default function FilterLevels({
         levels
       </h3>
       <div className="flex flex-wrap gap-2 pb-5">
-        {filteredLevels.map((level: LevelsType) => {
+        {levels.map((level: LevelsType) => {
           const isSelected = selectedLevels.includes(level.id);
 
           return (

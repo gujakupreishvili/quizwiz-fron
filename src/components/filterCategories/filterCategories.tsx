@@ -1,17 +1,13 @@
 import type { CategoriesType } from "@/components/categories/categoriesType";
-import { useAllCategories } from "@/hook";
 import type { FilterCategoriesProps } from "./filterType";
-import { useSearchFilter } from "@/hook/filterHook";
+import { useFilteredCategories } from "@/hook/filterHook/useFilterCategories";
 
 export default function FilterCategories({
   selectedCategories,
   onToggle,
   searchText,
 }: FilterCategoriesProps) {
-  const { data } = useAllCategories();
-
-  const { filteredItems: filteredCategories, isEmpty } =
-    useSearchFilter<CategoriesType>(data?.data, searchText);
+  const { categories, isEmpty } = useFilteredCategories(searchText);
 
   if (isEmpty) {
     return (
@@ -28,7 +24,7 @@ export default function FilterCategories({
       </h3>
 
       <div className="flex flex-wrap gap-2">
-        {filteredCategories.map((category: CategoriesType) => {
+        {categories.map((category: CategoriesType) => {
           const isActive = selectedCategories.includes(category.id);
 
           return (
