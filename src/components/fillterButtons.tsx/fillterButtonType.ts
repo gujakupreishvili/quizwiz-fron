@@ -1,4 +1,4 @@
 export type FillterButtonProps = {
-  onApply: () => void;
-  onClear: () => void;
-}
+  onApply: VoidFunction;
+  onClear: VoidFunction;
+};
