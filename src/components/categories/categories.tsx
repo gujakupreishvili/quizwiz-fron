@@ -1,15 +1,18 @@
-import { useAllCategories } from "@/hook";
 import type { CategoriesType } from "./categoriesType";
-import { useCategoriesSelect } from "./useCategoriesSelect";
 import { Filter } from "@/components";
-import { useWindowCheck } from "./useWindowCheck";
 import { FilterModal } from "@/modals";
+import { useCategoriesManager } from "./useCategoriesManager";
+
 
 export default function Categories() {
-  const { data } = useAllCategories();
-  const { checkedCategories, setCheckedCategories, toogleCategory } =
-    useCategoriesSelect();
-  const { handleClick, isModalOpen } = useWindowCheck();
+  const {
+    data,
+    checkedCategories,
+    setCheckedCategories,
+    toogleCategory,
+    handleClick,
+    isModalOpen,
+  } = useCategoriesManager();
 
   return (
     <div className="px-4 lg:px-24 flex flex-col lg:flex-row lg:items-center lg:justify-between relative">
