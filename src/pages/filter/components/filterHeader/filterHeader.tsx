@@ -1,17 +1,15 @@
 import { CancleIcon } from "@/components";
-import { useNavigate, useLocation } from "react-router-dom";
+import { filterHeaderNavigation } from "./filterHeaderNavigation";
 
-export default function FilterHeader({ clearAll }: { clearAll: () => void }) {
-  const navigate = useNavigate();
-  const location = useLocation();
 
-  const handleClose = () => {
-    navigate(`/${location.search}`);
-  };
-
+export default function FilterHeader({ clearAll }: { clearAll: VoidFunction}) {
+  const { closeFilter } = filterHeaderNavigation();
   return (
     <header className="flex w-full justify-between items-center border-b border-gray300 px-5 py-7 bg-gray400">
-      <h3 onClick={clearAll} className="text-sm font-family-inter font-semibold text-gray500 cursor-pointer">
+      <h3
+        onClick={clearAll}
+        className="text-sm font-family-inter font-semibold text-gray500 cursor-pointer"
+      >
         Reset
       </h3>
 
@@ -19,7 +17,7 @@ export default function FilterHeader({ clearAll }: { clearAll: () => void }) {
         FILTERS
       </h2>
 
-      <button onClick={handleClose}>
+      <button onClick={closeFilter}>
         <CancleIcon />
       </button>
     </header>
