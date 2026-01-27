@@ -4,7 +4,6 @@ import type { FilterType } from "./filterType";
 
 export default function Filter({ click }: FilterType) {
   const { count } = useFilterCount();
-  console.log(count);
   return (
     <div>
       <div

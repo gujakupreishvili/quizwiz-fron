@@ -11,15 +11,26 @@ export const useAllQuiz = () => {
     const result: Record<string, string | number[] | boolean> = {};
 
     searchParams.forEach((value, key) => {
-      if (key === "my_quizzes" || key === "not_completed") {
-        result[key] = value === "true" || value === "1";
-      } else if (key === "sort") {
-        result[key] = value;
-      } else if (key === "levels" || key === "categories") {
-        const parsed = value.split(",").map(Number).filter(Boolean);
-        if (parsed.length > 0) {
-          result[key] = parsed;
-        }
+      switch (key) {
+        case "my_quizzes":
+        case "not_completed":
+          result[key] = value === "true" || value === "1";
+          break;
+
+        case "sort":
+          result[key] = value;
+          break;
+
+        case "levels":
+        case "categories":
+          const parsed = value.split(",").map(Number).filter(Boolean);
+          if (parsed.length > 0) {
+            result[key] = parsed;
+          }
+          break;
+
+        default:
+          break;
       }
     });
 

@@ -10,15 +10,26 @@ export const useFilter = () => {
   const getFiltersFromUrl = () => {
     const result: Record<string, FilterValue> = {};
     searchParams.forEach((value, key) => {
-      if (key === "my_quizzes" || key === "not_completed") {
-        result[key] = value === "true" || value === "1";
-      } else if (key === "sort") {
-        result[key] = value;
-      } else if (key === "levels" || key === "categories") {
-        const parsed = value.split(",").map(Number).filter(Boolean);
-        if (parsed.length > 0) {
-          result[key] = parsed;
-        }
+      switch (key) {
+        case "my_quizzes":
+        case "not_completed":
+          result[key] = value === "true" || value === "1";
+          break;
+
+        case "sort":
+          result[key] = value;
+          break;
+
+        case "levels":
+        case "categories":
+          const parsed = value.split(",").map(Number).filter(Boolean);
+          if (parsed.length > 0) {
+            result[key] = parsed;
+          }
+          break;
+
+        default:
+          break;
       }
     });
 
@@ -70,7 +81,7 @@ export const useFilter = () => {
       categories: [],
       levels: [],
     });
-    console.log("object")
+    console.log("object");
   };
 
   const applyFilters = () => {
@@ -79,12 +90,21 @@ export const useFilter = () => {
     Object.entries(filters).forEach(([key, value]) => {
       if (value === undefined || value === null) return;
 
-      if (Array.isArray(value) && value.length > 0) {
-        params.set(key, value.join(","));
-      } else if (typeof value === "boolean" && value === true) {
-        params.set(key, "1");
-      } else if (typeof value === "string" && value !== "") {
-        params.set(key, value);
+      switch (true) {
+        case Array.isArray(value) && value.length > 0:
+          params.set(key, value.join(","));
+          break;
+
+        case typeof value === "boolean" && value === true:
+          params.set(key, "1");
+          break;
+
+        case typeof value === "string" && value !== "":
+          params.set(key, value);
+          break;
+
+        default:
+          break;
       }
     });
 
