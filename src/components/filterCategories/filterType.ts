@@ -1,6 +1,6 @@
-export type FilterCategoriesProps ={
+export type FilterCategoriesProps = {
   selectedCategories: number[];
   onToggle: (id: number) => void;
 
-searchText :string;
-}
+  searchText: string;
+};
