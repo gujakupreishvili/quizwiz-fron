@@ -8,7 +8,7 @@ import {
   FilterToggle,
   WhiteSettingIcon,
 } from "@/components";
-import { useFilter } from "@/hook/filterHook";
+import { useFilter, useFilterInput } from "@/hook/filterHook";
 
 export default function FilterModal() {
   const {
@@ -19,6 +19,7 @@ export default function FilterModal() {
     clearAll,
     setStringFilter,
   } = useFilter();
+  const { searchText, setSearchText } = useFilterInput();
   return (
     <div className=" hidden lg:flex flex-col absolute right-25 -bottom-115 w-[70%] bg-white border border-black rounded-xl p-4 ">
       <div className="pb-4 bg-lightGray w-full rounded-xl py-4 pl-4 pr-7 flex items-center gap-4">
@@ -28,7 +29,7 @@ export default function FilterModal() {
           text="Filter"
           className="bg-black border border-gray500 text-white text-sm  font-family-inter font-normal rounded-lg px-3 py-2 flex items-center gap-2"
         />
-        <FilterInput />
+        <FilterInput value={searchText} onChange={setSearchText} />
         {hasChanges && (
           <FilterButton onApply={applyFilters} onClear={clearAll} />
         )}
@@ -45,10 +46,12 @@ export default function FilterModal() {
           <FilterLevels
             selectedLevels={filters.levels as number[]}
             onToggle={(id) => toggleFilter("levels", id)}
+            searchText={searchText}
           />
           <FilterCategories
             selectedCategories={filters.categories as number[]}
             onToggle={(id) => toggleFilter("categories", id)}
+            searchText={searchText}
           />
         </div>
         <div className="w-[40%] border-gray300 border rounded-lg">
