@@ -6,6 +6,7 @@ import DifficultyLevel from "./difficultyLevel";
 import Score from "./score";
 import Completed from "./completed";
 import { Categories } from "../categories";
+import { Link } from "react-router-dom";
 
 export default function QuizList() {
   const { data, isLoading } = useAllQuiz();
@@ -18,10 +19,14 @@ export default function QuizList() {
   }
   return (
     <>
-    <Categories />
+      <Categories />
       <div className="flex flex-wrap justify-center gap-6 mt-3 lg:mt-12">
         {data?.data?.map((quiz: quizListType) => (
-          <div key={quiz.id} className=" shadow-soft mt-3 w-[93%] max-w-98.5 flex flex-col items-center">
+          <Link
+            to={`/about/${quiz.id}`}
+            key={quiz.id}
+            className=" shadow-soft mt-3 w-[93%] max-w-98.5 flex flex-col items-center"
+          >
             <img
               className="w-86.5 h-60 object-cover mt-6"
               src={quiz.image}
@@ -42,7 +47,7 @@ export default function QuizList() {
                 {quiz.score !== null && <Score {...quiz} />}
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </>
