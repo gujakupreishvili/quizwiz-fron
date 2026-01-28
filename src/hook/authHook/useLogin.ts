@@ -3,14 +3,15 @@ import { loginSchema } from "@/utils/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
-import type { AxiosError } from "axios";
-import type { ErrorType } from "@/types";
+import type { AxiosError, AxiosResponse } from "axios";
+import type { ErrorType, LoginResponseType } from "@/types";
 import { toast } from "react-toastify";
 import { loginRequest } from "@/services/loginRequest";
-
-
+import { useNavigate } from "react-router-dom";
+import { ROUTES } from "@/config";
 
 export const useLogin = () => {
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -22,9 +23,11 @@ export const useLogin = () => {
 
   const loginMutation = useMutation({
     mutationFn: loginRequest,
-    onSuccess: () => {
+    onSuccess: (response: AxiosResponse<LoginResponseType>) => {
       reset();
-      toast.success("Login successful!");
+      localStorage.setItem("token", response.data.token);
+      toast.success(response.data.message || "Login successful!");
+      navigate(ROUTES.HOME);
     },
     onError: (error: AxiosError<ErrorType>) => {
       toast.error(error.response?.data.message || "Something went wrong");
