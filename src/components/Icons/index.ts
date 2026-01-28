@@ -24,3 +24,9 @@ export { default as ArrowUpIcon } from "./arrowUpIcon";
 export { default as SortignDownIcon } from "./sortingDownIcon";
 export { default as SortingUpIcon } from "./sortingUpIcon";
 export { default as WhiteSettingIcon } from "./whiteSettingIcon";
+
+// moreAbout
+export { default as HashtagIcon } from "./hashtagIcon";
+export { default as PointIcon } from "./pointIcon";
+export { default as RocketIcon } from "./rocketIcon";
+export { default as TimeIcon } from "./timeIcon";

@@ -1,8 +1,14 @@
 import { QuizList } from "@/components";
 import { ROUTES } from "@/config";
 import { MainLayout } from "@/layout";
-import { Forgotpassword, Login, ResetPassword, SignUp, Filter, MoreAboutQuiz,  } from "@/pages";
-
+import {
+  Forgotpassword,
+  Login,
+  ResetPassword,
+  SignUp,
+  Filter,
+  MoreAboutQuiz,
+} from "@/pages";
 
 export const Route = [
   { path: ROUTES.SIGNUP, element: <SignUp /> },
@@ -10,11 +16,13 @@ export const Route = [
   { path: ROUTES.FORGOTPASSWORD, element: <Forgotpassword /> },
   { path: ROUTES.RESETPASSWORD, element: <ResetPassword /> },
   { path: ROUTES.FILTER, element: <Filter /> },
-  { path: ROUTES.ABOUT, element: <MoreAboutQuiz /> },
 
   {
     path: ROUTES.HOME,
     element: <MainLayout />,
-    children: [{ index: true, element: <QuizList /> }],
+    children: [
+      { index: true, element: <QuizList /> },
+      { path: ROUTES.ABOUT, element: <MoreAboutQuiz /> },
+    ],
   },
 ];
