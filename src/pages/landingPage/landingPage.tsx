@@ -1,0 +1,46 @@
+import Hero from "@/assets/Hero.png"
+import women from "@/assets/women.png"
+import blackBall from "@/assets/blackBall.png"
+import { ArrowLinkIcon } from "@/components"
+
+
+
+export default function LandingPage() {
+  return (
+    <div>
+      <div className="flex flex-col pl-[12%] lg:pl-23 items-start mb-30 lg:mb-40">
+      <img src={Hero} alt="hero img" className="w-75.75 lg:w-auto   " /> 
+      <h3 className="text-gray500 font-family-raleway font-semibold text-lg lg:text-3xl">Play with us, Explore with us</h3>
+      </div>
+      <div className="relative ">
+        <div className="flex flex-col items-center justify-center ">
+          <div className="w-full h-75 bg-black rounded-tl-[12.5rem] rounded-tr-[12.5rem] relative lg:hidden">
+            <img src={women} className="absolute left-1/2 -top-3.75 -translate-x-1/2 -translate-y-1/2 w-75" alt="" />
+            <p className="font-family-inter font-semibold  text-white absolute left-12.5 bottom-10  leading-11  text-4xl  text-start  ">Our mission <br /> is to <br /> entertain <br /> & educate.</p>
+          </div>
+            <img src={women} className="absolute hidden lg:flex -top-87.5 right-20 z-30" alt="" />
+          <div className=" absolute right-0 h-188 -top-32 overflow-y-hidden hidden lg:flex">
+            <img src={blackBall} className="max-w-195 w-full" alt="" />
+            <p className="font-family-inter font-semibold  text-white absolute z-10   top-60  leading-28 left-[20%]  text-8xl  text-start  ">Our mission is  <br />  to  entertain <br /> & educate.</p>
+          </div>
+          <div className="flex flex-col w-full">
+            <div className="bg-orange w-full">
+              <div className="flex flex-col px-[15%] lg:px-[5%]  py-18">
+              <h3 className="text-[5rem] font-family-raleway font-black text-white">200+ </h3>
+              <p className="flex underline text-white font-black font-family-raleway text-5xl items-center gap-5">Quiz games <span><ArrowLinkIcon /></span></p>
+              </div>
+            </div>
+            <div className="bg-blue500 w-full">
+              <div className="flex flex-col px-[15%] lg:px-[5%]  py-18">
+              <h3 className="text-[5rem] font-family-raleway font-black text-white">25+ </h3>
+              <p className="flex underline text-white font-black font-family-raleway text-5xl items-center gap-5">Different <br className="lg:hidden" /> genre <span><ArrowLinkIcon /></span></p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  )
+}
