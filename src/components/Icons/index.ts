@@ -1,4 +1,4 @@
-import { ArrowLinkIcon } from '@/components/Icons';
+import { ArrowLinkIcon } from "@/components/Icons";
 export { default as CancleIcon } from "./cancleIcon";
 export { default as HamburgerIcon } from "./hamburgerIcon";
 export { default as SearchIcon } from "./searchIcon";
@@ -27,4 +27,7 @@ export { default as SortingUpIcon } from "./sortingUpIcon";
 export { default as WhiteSettingIcon } from "./whiteSettingIcon";
 
 // landingPage
-export {default as ArrowLinkIcon } from "./arrowLinkIcon"
+export { default as ArrowLinkIcon } from "./arrowLinkIcon";
+export { default as BlackBall } from "./blackBall";
+export { default as WomenIcon } from "./womenIcon";
+export {default as QuizWizIcon} from "./quizWizIcon"
