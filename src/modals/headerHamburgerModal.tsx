@@ -1,11 +1,12 @@
 import { Button, CancleIcon, HeaderLogoIcon, UserIcon } from "@/components";
-import { headerLogic } from "@/components/header/headerLogic";
+import { useHeaderLogic } from "@/components/header/useheaderLogic";
+
 import type { HeaderHamburgerModalPropsType } from "@/types";
 
 export default function HeaderHamburgerModal({
   setCheckHamburger,
 }: HeaderHamburgerModalPropsType) {
-  const { token } = headerLogic();
+  const { loggedIn } = useHeaderLogic();
   return (
     <div className="absolute h-screen bg-black/8 backdrop-blur-xs w-full z-10 ">
       <div className="bg-white w-3/4 px-6 pt-6 pb-8 max-w-90 shadow-xs">
@@ -20,7 +21,7 @@ export default function HeaderHamburgerModal({
         <p className="py-5 border-b border-gray font-family-inter font-semibold text-gray900 text-lg">
           Quizzes
         </p>
-        {token ? (
+        {loggedIn ? (
           <>
           <div className="flex my-5 items-cente border-b  border-gray300 pb-5">
             <div className="border w-10 h-8 rounded-2xl border-gray300 flex items-center justify-center bg-white ">

@@ -7,16 +7,18 @@ import {
   LogOutIcon,
 } from "@/components";
 import { HeaderHamburgerModal } from "@/modals";
-import { headerLogic } from "./headerLogic";
+import { useHeaderLogic } from "./useheaderLogic";
+
+
 
 export default function Header() {
   const {
     checkHamburger,
-    token,
+    loggedIn,
     logout,
     handleLgoutToogle,
     setCheckHamburger,
-  } = headerLogic();
+  } = useHeaderLogic();
   return (
     <>
       {checkHamburger && (
@@ -41,7 +43,7 @@ export default function Header() {
               onClick={() => setCheckHamburger(prev => !prev)}
             />
           </div>
-          {token ? (
+          {loggedIn ? (
             <div
               onClick={handleLgoutToogle}
               className=" relative hidden w-8 h-8 rounded-2xl border border-gray300 lg:flex items-center justify-center"

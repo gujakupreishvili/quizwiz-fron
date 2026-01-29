@@ -8,7 +8,7 @@ import type { ErrorType, LoginResponseType } from "@/types";
 import { toast } from "react-toastify";
 import { loginRequest } from "@/services/loginRequest";
 import { useNavigate } from "react-router-dom";
-import { ROUTES } from "@/config";
+import { ROUTES, STORAGE_KEYS } from "@/config";
 
 export const useLogin = () => {
   const navigate = useNavigate();
@@ -25,7 +25,7 @@ export const useLogin = () => {
     mutationFn: loginRequest,
     onSuccess: (response: AxiosResponse<LoginResponseType>) => {
       reset();
-      localStorage.setItem("token", response.data.token);
+      localStorage.setItem(STORAGE_KEYS.TOKEN, response.data.token);
       toast.success(response.data.message || "Login successful!");
       navigate(ROUTES.HOME);
     },

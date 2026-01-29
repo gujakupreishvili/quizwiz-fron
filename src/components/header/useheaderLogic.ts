@@ -1,9 +1,12 @@
+import { useIsLoggedIn } from "@/hook";
 import { useState } from "react";
 
-export const headerLogic = () => {
+export const useHeaderLogic = () => {
   const [logout, setLogout] = useState(false);
-  const token = localStorage.getItem("token");
   const [checkHamburger, setCheckHamburger] = useState(false);
+
+  const loggedIn = useIsLoggedIn();
+
   const handleLgoutToogle = () => {
     setLogout(!logout);
   };
@@ -18,6 +21,6 @@ export const headerLogic = () => {
     handleLgoutToogle,
     handleHamburgerToogle,
     checkHamburger,
-    token,
+    loggedIn,
   };
 };

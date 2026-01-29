@@ -3,7 +3,6 @@ import { useLogin } from "@/hook";
 
 export default function LoginForm() {
   const { onSubmit, handleSubmit, register, errors } = useLogin();
-  console.log(onSubmit);
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
