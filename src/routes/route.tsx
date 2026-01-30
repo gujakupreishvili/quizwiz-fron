@@ -9,6 +9,7 @@ import {
   Filter,
   MoreAboutQuiz,
 } from "@/pages";
+import LandingPage from "@/pages/landingPage/landingPage";
 
 export const Route = [
   { path: ROUTES.SIGNUP, element: <SignUp /> },
@@ -21,7 +22,10 @@ export const Route = [
     path: ROUTES.HOME,
     element: <MainLayout />,
     children: [
+      
       { index: true, element: <QuizList /> },
+      { path: ROUTES.LANDIGN, element: <LandingPage /> },
+    ,
       { path: ROUTES.ABOUT, element: <MoreAboutQuiz /> },
     ],
   },

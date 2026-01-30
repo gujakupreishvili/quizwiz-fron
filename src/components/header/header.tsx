@@ -1,10 +1,24 @@
-import { useState } from "react";
-import { HamburgerIcon, SearchIcon ,  HeaderLogoIcon, Button,  } from "@/components";
+import {
+  HamburgerIcon,
+  SearchIcon,
+  HeaderLogoIcon,
+  Button,
+  UserIcon,
+  LogOutIcon,
+} from "@/components";
 import { HeaderHamburgerModal } from "@/modals";
+import { useHeaderLogic } from "./useheaderLogic";
+
 
 
 export default function Header() {
-  const [checkHamburger, setCheckHamburger] = useState(false);
+  const {
+    checkHamburger,
+    loggedIn,
+    logout,
+    handleLgoutToogle,
+    setCheckHamburger,
+  } = useHeaderLogic();
   return (
     <>
       {checkHamburger && (
@@ -19,16 +33,47 @@ export default function Header() {
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <SearchIcon/>
+            <SearchIcon />
             <input type="text" placeholder="Search" className="w-20" />
           </div>
           <div className="flex lg:hidden">
-          <Button icon={HamburgerIcon} onClick={() => setCheckHamburger(true)}/>
+            <Button
+              type="button"
+              icon={HamburgerIcon}
+              onClick={() => setCheckHamburger(prev => !prev)}
+            />
           </div>
-          <div className=" hidden lg:flex items-center gap-2.5">
-            <Button text="Sign up" className="bg-black text-white py-3 px-7 rounded-sm font-family-raleway font-bold" />
-            <Button text="Log in" className="text-purple font-family-raleway font-bold px-7" />
-          </div>
+          {loggedIn ? (
+            <div
+              onClick={handleLgoutToogle}
+              className=" relative hidden w-8 h-8 rounded-2xl border border-gray300 lg:flex items-center justify-center"
+            >
+              <UserIcon />
+              {logout && (
+                <div className="absolute border border-gray300 rounded-lg bg-white -bottom-35 px-4 py-8 z-10 -left-50">
+                  <UserIcon />
+                  <p>name</p>
+                  <div className="w-full flex gap-21 items-center">
+                  <h1>email@gmail.com</h1>
+                  <LogOutIcon />
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className=" hidden lg:flex items-center gap-2.5">
+              <Button
+                type="button"
+                text="Sign up"
+                className="bg-black text-white py-3 px-7 rounded-sm font-family-raleway font-bold"
+              />
+              <Button
+                type="button"
+                text="Log in"
+                className="text-purple font-family-raleway font-bold px-7"
+              />
+            </div>
+          )}
         </div>
       </div>
     </>
