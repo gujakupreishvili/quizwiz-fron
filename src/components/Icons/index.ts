@@ -28,6 +28,8 @@ export { default as SortignDownIcon } from "./sortingDownIcon";
 export { default as SortingUpIcon } from "./sortingUpIcon";
 export { default as WhiteSettingIcon } from "./whiteSettingIcon";
 
+
+
 // landingPage
 export { default as ArrowLinkIcon } from "./arrowLinkIcon";
 export { default as BlackBall } from "./blackBall";
@@ -39,3 +41,6 @@ export { default as HashtagIcon } from "./hashtagIcon";
 export { default as PointIcon } from "./pointIcon";
 export { default as RocketIcon } from "./rocketIcon";
 export { default as TimeIcon } from "./timeIcon";
+
+// start Quiiz
+export {default as PinIcon} from "./pinIcon"

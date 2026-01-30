@@ -8,6 +8,7 @@ import {
   SignUp,
   Filter,
   MoreAboutQuiz,
+  StartQuiz,
 } from "@/pages";
 import LandingPage from "@/pages/landingPage/landingPage";
 
@@ -17,15 +18,15 @@ export const Route = [
   { path: ROUTES.FORGOTPASSWORD, element: <Forgotpassword /> },
   { path: ROUTES.RESETPASSWORD, element: <ResetPassword /> },
   { path: ROUTES.FILTER, element: <Filter /> },
+  { path: ROUTES.START, element: <StartQuiz /> },
 
   {
     path: ROUTES.HOME,
     element: <MainLayout />,
     children: [
-      
       { index: true, element: <QuizList /> },
       { path: ROUTES.LANDIGN, element: <LandingPage /> },
-    ,
+      ,
       { path: ROUTES.ABOUT, element: <MoreAboutQuiz /> },
     ],
   },
