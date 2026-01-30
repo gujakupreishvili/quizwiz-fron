@@ -3,6 +3,8 @@ export { default as CancleIcon } from "./cancleIcon";
 export { default as HamburgerIcon } from "./hamburgerIcon";
 export { default as SearchIcon } from "./searchIcon";
 export { default as HeaderLogoIcon } from "./headerLogoIcon";
+export {default as UserIcon} from "./userIcon"
+export {default as LogOutIcon} from "./logoutIcon"
 
 //authIcons
 export { default as AlertIcon } from "./alertIcon";
