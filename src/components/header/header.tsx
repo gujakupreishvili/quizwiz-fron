@@ -9,9 +9,12 @@ import {
 import { HeaderHamburgerModal } from "@/modals";
 import { useHeaderLogic } from "./useheaderLogic";
 
+interface HeaderProps {
+  searchText: string;
+  setSearchText: (text: string) => void;
+}
 
-
-export default function Header() {
+export default function Header({ searchText, setSearchText }: HeaderProps) {
   const {
     checkHamburger,
     loggedIn,
@@ -34,13 +37,19 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
             <SearchIcon />
-            <input type="text" placeholder="Search" className="w-20" />
+            <input
+              type="text"
+              placeholder="Search"
+              className="w-20"
+              value={searchText}
+              onChange={(e) => setSearchText(e.target.value)}
+            />
           </div>
           <div className="flex lg:hidden">
             <Button
               type="button"
               icon={HamburgerIcon}
-              onClick={() => setCheckHamburger(prev => !prev)}
+              onClick={() => setCheckHamburger((prev) => !prev)}
             />
           </div>
           {loggedIn ? (
@@ -54,8 +63,8 @@ export default function Header() {
                   <UserIcon />
                   <p>name</p>
                   <div className="w-full flex gap-21 items-center">
-                  <h1>email@gmail.com</h1>
-                  <LogOutIcon />
+                    <h1>email@gmail.com</h1>
+                    <LogOutIcon />
                   </div>
                 </div>
               )}
