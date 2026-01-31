@@ -20,3 +20,10 @@ export type QuizData = {
   total_users: number;
   duration: number;
 };
+
+export type QuizSubmitPayload = {
+  answers: {
+    [questionId: number]: number[];
+  };
+  time_taken: number;
+};

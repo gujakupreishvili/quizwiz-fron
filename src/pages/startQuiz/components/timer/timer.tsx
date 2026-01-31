@@ -6,8 +6,9 @@ import {
   RocketIcon,
   TimeIcon,
 } from "@/components";
+import type { TimerType } from "./timerType";
 
-export default function Timer() {
+export default function Timer({ handleSubmit,  timeFormatted , totalQuestions, currentQuestion  }: TimerType) {
   return (
     <div className="mb-65.5 z-20 ">
       <div className="flex fixed top-0 w-full bg-lightGray  z-20 shadow-sm shadwo-black flex-col px-5 gap-4 py-8 ">
@@ -29,15 +30,28 @@ export default function Timer() {
             </div>
           </div>
           <div className="flex w-[25%] flex-col border border-gray300  rounded-lg bg-lightGray py-3 px-4 h-16.5">
-            <p className="text-xs text-black font-family-raleway font-bold pb-1.25">Question</p>
-            <p className="text-green font-family-inter text font-bold  text-sm">1/10</p>
+            <p className="text-xs text-black font-family-raleway font-bold pb-1.25">
+              Question
+            </p>
+            <p className="text-green font-family-inter text font-bold  text-sm">
+            {currentQuestion}/{totalQuestions}
+            </p>
           </div>
         </div>
         <div className=" flex w-full justify-between">
-          <Button type="button" className="bg-purple text-white w-[70%] h-15 rounded-[0.625rem]" text="Submit" />
+          <Button
+            onClick={handleSubmit}
+            type="button"
+            className="bg-purple text-white w-[70%] h-15 rounded-[0.625rem]"
+            text="Submit"
+          />
           <div className="flex w-[25%] flex-col border border-gray300  rounded-lg bg-lightGray py-3 px-4 h-15.5">
-            <p className="text-xs text-black font-family-raleway font-bold ">Timer</p>
-            <p className="text-5 text-gray-600 font-family-inter font-semibold">5:39</p>
+            <p className="text-xs text-black font-family-raleway font-bold ">
+              Timer
+            </p>
+            <p className="text-5 text-gray-600 font-family-inter font-semibold">
+            {timeFormatted}
+            </p>
           </div>
         </div>
       </div>
