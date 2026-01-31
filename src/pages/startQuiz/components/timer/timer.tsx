@@ -10,7 +10,7 @@ import type { TimerType } from "./timerType";
 
 export default function Timer({ handleSubmit,  timeFormatted , totalQuestions, currentQuestion  }: TimerType) {
   return (
-    <div className="mb-65.5 z-20 ">
+    <div className="mb-65.5 z-20 lg:hidden ">
       <div className="flex fixed top-0 w-full bg-lightGray  z-20 shadow-sm shadwo-black flex-col px-5 gap-4 py-8 ">
         <div className="flex items-center w-full justify-between">
           <div className=" flex flex-col gap-3 border border-gray300  rounded-lg  py-2 px-4 h-[15] w-[70%] ">

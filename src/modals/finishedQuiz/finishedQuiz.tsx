@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 export default function FinishedQuiz({result, closeModal }: FinishedQuizProps) {
 
   return (
-    <div className="absolute h-full bg-veryDark backdrop-blur-xs w-full z-50 top-0 flex  items-center justify-center">
+    <div className="absolute h-full bg-veryDark backdrop-blur-xs w-full z-50 top-0 bottom-0 flex  items-center justify-center">
       <div className="bg-white w-[90%] max-w-100  flex flex-col justify-center items-center px-6  pt-11 rounded-xl ">
         <SuccessIcon />
         <h1 className="text-lg font-family-inter font-semibold text-gray900 mt-5 mb-2">
