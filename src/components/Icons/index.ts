@@ -43,3 +43,6 @@ export { default as TimeIcon } from "./timeIcon";
 // start Quiiz
 export { default as PinIcon } from "./pinIcon";
 export {default as SuccessIcon} from "./successIcon";
+
+// load More
+export {default as LoadMoreIcon} from "./loadMoreIcon";
