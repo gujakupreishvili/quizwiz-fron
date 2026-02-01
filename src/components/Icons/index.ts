@@ -19,6 +19,7 @@ export { default as HandShakeIcon } from "./handshakeIcon";
 export { default as BadgeIcon } from "./badgeIcon";
 export { default as LampIcon } from "./lampIcon";
 export { default as DiplomaIcon } from "./diplomaIcon";
+export {default as LevleIcon} from "./levelIcon";
 
 // filterIcons
 export { default as SettingsIcon } from "./settingsIcon";
@@ -46,3 +47,4 @@ export {default as SuccessIcon} from "./successIcon";
 
 // load More
 export {default as LoadMoreIcon} from "./loadMoreIcon";
+

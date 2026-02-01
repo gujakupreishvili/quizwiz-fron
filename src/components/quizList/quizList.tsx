@@ -77,7 +77,7 @@ export default function QuizList() {
             <Button
               type="button"
               icon={LoadMoreIcon}
-              text={isFetchingNextPage ? "იტვირთება..." : "Load more"}
+              text={isFetchingNextPage ? "..." : "Load more"}
               onClick={() => fetchNextPage()}
               disabled={isFetchingNextPage}
               className="text-purple flex bg-blue50 mt-12 border border-blue50 h-12 w-38 justify-center items-center shadow-2xs shadow-blue50 rounded-lg gap-2 text-lg font-family-inter font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
