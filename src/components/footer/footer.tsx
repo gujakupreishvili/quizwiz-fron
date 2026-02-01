@@ -1,7 +1,40 @@
+import { useContact } from "@/hook";
+import { HeaderLogoIcon } from "../Icons";
+import type { footerType } from "./footerType";
+
 export default function Footer() {
+  const {data}= useContact()
+  console.log(data?.data, "dataa")
   return (
-    <footer>
-      <h1>footer</h1>   
+    <>
+    <footer className="px-10 border-t  border-gray700 lg:flex lg:gap-28 lg:px-24">
+      <div className="w-full lg:w-auto lg:border-0 border-b border-gray700 pb-6 pt-6 lg:py-12 ">
+      <HeaderLogoIcon />
+      </div>
+      <div className="flex flex-col fle-col pt-6 lg:pt-12 gap-4">
+        <p className="text-gray900 font-family-inter font-semibold  text-sm">Content</p>
+        <p className="text-gray500 font-family-inter font-semibold text-xs">Quizzes</p>
+      </div>
+      <div className="flex flex-col fle-col pt-6 lg:py-12  gap-4">
+        <h3 className="text-gray900 font-family-inter font-semibold  text-sm">Contact us</h3>
+        {data?.data.map((res : footerType) => (
+          <>
+          <p className="text-gray500 font-family-inter font-semibold text-xs">Email: {res.email}</p>
+          <p className="text-gray500 font-family-inter font-semibold text-xs">Tel: +{res.phone}</p>
+          </>
+        ))}
+      </div>
+
+      <div className="flex flex-col fle-col pt-6 lg:py-12  gap-4">
+        <h3 className="text-gray900 font-family-inter font-semibold  text-sm">Social media</h3>
+       {data?.data.map((res: footerType) => res.social_media.map((social)=>(
+        <>
+        <a href={social.link} className="text-gray500 font-family-inter font-semibold text-xs">{social.platform}</a>
+        </>
+       )))}
+      </div>
     </footer>
+      <p className="py-6 border-y  lg:border-y-0 lg:border-t  border-gray500 mt-6  px-10 text-gray500 font-family-inter font-medium text-xs w-full   lg:flex lg:justify-end lg:px-24 ">© 2024 QW. All rights reserved</p>
+    </>
   )
 }
