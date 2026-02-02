@@ -6,7 +6,7 @@ export default function ResetPasswordForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col items-start  max-w-106.5 gap-6"
+      className="flex flex-col items-start w-full max-w-106.5 gap-6"
     >
       <Input
         register={register("password")}

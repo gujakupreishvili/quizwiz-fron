@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { ArrowIconLeft, HandShakeIcon, LoginImg,  } from "@/components";
 import LoginForm from "@/components/forms/loginForm";
+import LoginModal from "@/modals/loginModal/loginModal";
 
 
 export default function Login() {
   return (
+    <>
     <div className="hidden lg:flex items-start h-screen">
       <div className="bg-yellow100 h-screen w-1/2 flex items-center justify-center">
         <LoginImg />
@@ -31,5 +33,7 @@ export default function Login() {
         </h3>
       </div>
     </div>
+    <LoginModal />
+    </>
   );
 }

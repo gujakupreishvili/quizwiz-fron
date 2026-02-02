@@ -2,10 +2,12 @@ import { Link } from "react-router-dom";
 import { ArrowIconLeft, SignUpImg } from "@/components";
 
 import SignUpForm from "@/components/forms/signUpForm";
+import SignUpModal from "@/modals/signUpModal/signUpModal";
 
 export default function SignUp() {
   return (
-    <div className=" hidden lg:flex items-start h-screen">
+    <>
+    <div className=" hidden lg:flex items-start  h-screen">
       <div className="bg-signUpbgColor h-screen w-1/2">
         <SignUpImg />
       </div>
@@ -28,5 +30,7 @@ export default function SignUp() {
         </h3>
       </div>
     </div>
+    <SignUpModal />
+    </>
   );
 }
