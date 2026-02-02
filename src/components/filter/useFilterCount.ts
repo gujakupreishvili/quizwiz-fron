@@ -11,10 +11,10 @@ export const useFilterCount = () => {
   if (categories) count += categories.split(",").length;
 
   const myQuizzes = searchParams.get("my_quizzes");
-  if (myQuizzes === "1" || myQuizzes === "true") count += 1;
+  if ( myQuizzes === "true") count += 1;
 
   const notCompleted = searchParams.get("not_completed");
-  if (notCompleted === "1" || notCompleted === "true") count += 1;
+  if ( notCompleted === "true") count += 1;
 
   const sort = searchParams.get("sort");
   if (sort) count += 1;
