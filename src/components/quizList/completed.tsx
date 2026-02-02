@@ -16,7 +16,7 @@ export default function Completed(quiz: quizListType) {
           {quiz.status}
         </p>
         <p className="text-sm text-gray500 font-family-inter font-normal">
-          {quiz.status === "Completed" ? "" : "Date,Time"}
+          {quiz.status === "Completed" ? quiz.completed_at : "Date,Time"}
         </p>
       </div>
     </div>

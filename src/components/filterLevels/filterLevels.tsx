@@ -30,12 +30,16 @@ export default function FilterLevels({
             <div
               key={level.id}
               onClick={() => onToggle(level.id)}
-              style={{ backgroundColor: level.color }}
+              style={{
+                backgroundColor: `${level.color }33`, 
+              }}
               className={`px-5 py-3 lg:py-2 rounded-2xl cursor-pointer transition-opacity ${
-                isSelected ? "opacity-100 border border-gray300" : "opacity-50"
+                isSelected ? "opacity-100 " : "opacity-60"
               }`}
             >
-              <p className="text-sm font-family-inter font-medium">
+              <p 
+              style={{ color: level.color }}
+              className="text-sm font-family-inter font-medium">
                 {level.name}
               </p>
             </div>

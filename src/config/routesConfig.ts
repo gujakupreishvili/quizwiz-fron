@@ -6,4 +6,6 @@ export const ROUTES = {
   HOME: "/",
   FILTER: "/filters",
   LANDIGN: "/landing",
+  START: "/start/:id",
+  ABOUT: "/about/:id",
 };
