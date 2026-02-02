@@ -10,7 +10,9 @@ import {
   MoreAboutQuiz,
   StartQuiz,
 } from "@/pages";
+import InternalError from "@/pages/internalError/internalError";
 import LandingPage from "@/pages/landingPage/landingPage";
+import NotFound from "@/pages/notFound/notFound";
 
 export const Route = [
   { path: ROUTES.SIGNUP, element: <SignUp /> },
@@ -28,6 +30,9 @@ export const Route = [
       { path: ROUTES.LANDIGN, element: <LandingPage /> },
       ,
       { path: ROUTES.ABOUT, element: <MoreAboutQuiz /> },
+      { path: ROUTES.NOTFOUND, element: <NotFound /> },
+      { path: "*", element: <NotFound /> },
+      {path: ROUTES.INTERNAL, element: <InternalError />}
     ],
   },
 ];
