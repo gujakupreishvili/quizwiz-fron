@@ -1,4 +1,4 @@
-import { EyeIcon, Input } from "@/components";
+import { Button, EyeIcon, Input } from "@/components";
 import { useResetPassword } from "@/hook";
 
 export default function ResetPasswordForm() {
@@ -24,7 +24,11 @@ export default function ResetPasswordForm() {
         rightIcon={EyeIcon}
         error={errors.confirmPassword}
       />
-      <button>reset</button>
+       <Button
+        type="submit"
+        text="Reset password"
+        className="w-full bg-black text-white text-lg font-family-inter font-semibold py-3.5 rounded-[0.625rem]"
+      />
     </form>
   );
 }
