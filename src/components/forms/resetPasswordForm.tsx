@@ -1,4 +1,4 @@
-import { EyeIcon, Input } from "@/components";
+import { Button, EyeIcon, Input } from "@/components";
 import { useResetPassword } from "@/hook";
 
 export default function ResetPasswordForm() {
@@ -6,7 +6,7 @@ export default function ResetPasswordForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col items-start  max-w-106.5 gap-6"
+      className="flex flex-col items-start w-full max-w-106.5 gap-6"
     >
       <Input
         register={register("password")}
@@ -24,7 +24,11 @@ export default function ResetPasswordForm() {
         rightIcon={EyeIcon}
         error={errors.confirmPassword}
       />
-      <button>reset</button>
+       <Button
+        type="submit"
+        text="Reset password"
+        className="w-full bg-black text-white text-lg font-family-inter font-semibold py-3.5 rounded-[0.625rem]"
+      />
     </form>
   );
 }

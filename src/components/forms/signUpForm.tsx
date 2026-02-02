@@ -6,7 +6,7 @@ export default function SignUpForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col items-start  max-w-106.5 gap-6 pl-7.25"
+      className="flex flex-col items-start  w-full max-w-106.5 gap-6 lg:pl-7.25 mb-10 lg:mb-0"
     >
       <Input
         register={register("name")}

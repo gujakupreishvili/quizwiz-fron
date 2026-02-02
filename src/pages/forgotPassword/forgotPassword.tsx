@@ -1,8 +1,10 @@
 import { ArrowIconLeft, ForgotPasswordImg } from "@/components";
 import ForgotPasswordForm from "@/components/forms/forgotPasswordForm";
+import ForgotPasswordModal from "@/modals/forgotPasswordModal/forgotPasswordModal";
 
 export default function ForgotPassword() {
   return (
+    <>
     <div className=" hidden lg:flex items-start h-screen">
       <div className="bg-pink100 h-screen w-1/2 flex items-center justify-center">
         <ForgotPasswordImg />
@@ -26,5 +28,7 @@ export default function ForgotPassword() {
         <ForgotPasswordForm />
       </div>
     </div>
+    <ForgotPasswordModal />
+    </>
   );
 }

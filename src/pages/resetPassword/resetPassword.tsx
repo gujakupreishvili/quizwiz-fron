@@ -1,8 +1,10 @@
 import { ForgotPasswordImg } from "@/components";
 import ResetPasswordForm from "@/components/forms/resetPasswordForm";
+import ResetPasswordModal from "@/modals/resetPasswordModal/resetPasswordModal";
 
 export default function ResetPassword() {
   return (
+    <>
     <div className=" hidden lg:flex items-center h-screen">
       <div className="bg-pink100 h-screen w-1/2 flex items-center justify-center">
         <ForgotPasswordImg />
@@ -18,5 +20,7 @@ export default function ResetPassword() {
         <ResetPasswordForm />
       </div>
     </div>
+    <ResetPasswordModal />
+    </>
   );
 }

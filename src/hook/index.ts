@@ -5,3 +5,4 @@ export * from "./quizHook";
 export * from "./quizHook/useStart";
 
 export * from  "./useContact"
+export * from './useNavigateModal'
