@@ -8,11 +8,8 @@ import {
 } from "@/components";
 import { HeaderHamburgerModal } from "@/modals";
 import { useHeaderLogic } from "./useheaderLogic";
+import type { HeaderProps } from "./headertype";
 
-interface HeaderProps {
-  searchText: string;
-  setSearchText: (text: string) => void;
-}
 
 export default function Header({ searchText, setSearchText }: HeaderProps) {
   const {
