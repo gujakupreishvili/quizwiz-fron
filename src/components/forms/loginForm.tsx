@@ -1,7 +1,10 @@
 import { Button, EyeIcon, Input } from "@/components";
 import { useLogin } from "@/hook";
+import { CustomCheckbox } from "../customCheckbox/customCheckbox";
+import { useState } from "react";
 
 export default function LoginForm() {
+  const [rememberMe, setRememberMe] = useState(false);
   const { onSubmit, handleSubmit, register, errors } = useLogin();
   return (
     <form
@@ -24,7 +27,16 @@ export default function LoginForm() {
         error={errors.password}
       />
       <div className="flex justify-between w-full">
-        <p>Remember for 30 days</p>
+        <div>
+          <div className="flex items-center gap-3">
+            <CustomCheckbox
+              checked={rememberMe}
+              onChange={() => setRememberMe(!rememberMe)}
+              variant="secondary"
+            />
+            <p>Remember for 30 days</p>
+          </div>
+        </div>
         <p>Forgot Password?</p>
       </div>
       <Button
