@@ -4,7 +4,6 @@ import type { footerType } from "./footerType";
 
 export default function Footer() {
   const {data}= useContact()
-  console.log(data?.data, "dataa")
   return (
     <>
     <footer className="px-10 border-t  border-gray700 lg:flex lg:gap-28 lg:px-24">
