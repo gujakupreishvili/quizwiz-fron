@@ -8,8 +8,7 @@ import Completed from "./completed";
 import { Categories } from "../categories";
 import { Link, useOutletContext } from "react-router-dom";
 import { useQuizSearchFilter } from "@/hook/filterHook/useQuizSearchFilter";
-import { Button } from "../button";
-import { LoadMoreIcon } from "../Icons";
+import { Button, LoadMoreIcon } from "@/components";
 
 export default function QuizList() {
   const { searchText } = useOutletContext<{ searchText: string }>();
