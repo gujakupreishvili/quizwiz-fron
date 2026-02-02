@@ -27,3 +27,7 @@ export type QuizSubmitPayload = {
   };
   time_taken: number;
 };
+export type UseCountdownTimerProps ={ 
+  durationInMinutes: number; 
+  onTimeUp?: VoidFunction;
+}

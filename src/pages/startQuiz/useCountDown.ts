@@ -1,9 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-
-interface UseCountdownTimerProps {
-  durationInMinutes: number; 
-  onTimeUp?: () => void;
-}
+import type { UseCountdownTimerProps } from "./startQuizType";
 
 export const useCountdown = ({ durationInMinutes, onTimeUp }: UseCountdownTimerProps) => {
   const totalSeconds = durationInMinutes * 60; 
@@ -46,19 +42,12 @@ export const useCountdown = ({ durationInMinutes, onTimeUp }: UseCountdownTimerP
     return () => clearInterval(interval);
   }, [timeRemaining, isSubmitted]);
 
-  const formatTime = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, "0")}`;
-  };
-
   const getTimeTaken = () => {
     return totalSeconds - timeRemaining;
   };
 
   return {
     timeRemaining,
-    formatTime,
     getTimeTaken,
     totalSeconds,
     setIsSubmitted,

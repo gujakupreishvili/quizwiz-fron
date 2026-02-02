@@ -23,5 +23,5 @@ export type QuizResultResponse = {
 
 export type FinishedQuizProps = {
   result: QuizResultResponse['result']; 
-  closeModal: () => void;
+  closeModal: VoidFunction
 }

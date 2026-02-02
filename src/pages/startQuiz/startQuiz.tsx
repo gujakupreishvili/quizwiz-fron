@@ -12,7 +12,6 @@ export default function StartQuiz() {
     selectedAnswers,
     toggleAnswer,
     handleSubmit,
-    timeRemaining,
     formatTime,
     currentQuestionIndex,
     totalQuestions,
@@ -24,7 +23,7 @@ export default function StartQuiz() {
     <div>
       <Timer
         handleSubmit={handleSubmit}
-        timeFormatted={formatTime(timeRemaining)}
+        timeFormatted={formatTime}
         currentQuestion={currentQuestionIndex + 1}
         totalQuestions={totalQuestions}
       />
@@ -89,7 +88,7 @@ export default function StartQuiz() {
         </div>
         <DesktopTimer
           handleSubmit={handleSubmit}
-          timeFormatted={formatTime(timeRemaining)}
+          timeFormatted={formatTime}
         />
       </div>
       {showModal && (

@@ -1,9 +1,9 @@
-// useQuizInput.ts
 import { useState } from "react";
 import { useStart } from "@/hook";
 import { useSendQuiz } from "@/hook/quizHook/useSendQuiz";
 import { useCountdown } from "./useCountDown";
 import type { Question } from "./startQuizType";
+import { useFormatTime } from "./useFormatTime";
 
 export const useQuizInput = () => {
   const { data } = useStart();
@@ -47,12 +47,13 @@ export const useQuizInput = () => {
     );
   };
 
-  const { timeRemaining, formatTime, getTimeTaken, setIsSubmitted } =
-    useCountdown({
-      durationInMinutes: quizDuration,
-      onTimeUp: handleSubmit,
-    });
+  const { timeRemaining, getTimeTaken, setIsSubmitted } = useCountdown({
+    durationInMinutes: quizDuration,
+    onTimeUp: handleSubmit,
+  });
 
+  const formatTime = useFormatTime(timeRemaining);
+  
   const toggleAnswer = (
     questionId: number,
     answerId: number,
