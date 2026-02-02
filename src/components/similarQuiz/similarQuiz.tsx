@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 
 export default function SimilarQuiz() {
   const { data } = useAbout();
+  console.log(data,"similar QUiizz")
   return (
     <div className="flex flex-col mx-4 gap-5 lg:w-[40%] lg:h-screen lg:overflow-y-auto">
       <p className="text-sm text-gray500 font-bold font-family-inter pt-25 px-3  lg:hidden">
@@ -28,7 +29,7 @@ export default function SimilarQuiz() {
               </p>
             ))}
           </div>
-          <h1 className="px-5 pb-5 font-family-inter font-semibold text-gray900 text-2xl">{data?.data?.title}</h1>
+          <h1 className="px-5 pb-5 font-family-inter font-semibold text-gray900 text-2xl">{quiz.title}</h1>
           <div className="flex flex-wrap items-center gap-3 px-3 pb-8 ">
             <div className="flex items-center gap-3">
               <div className="bg-lightGray w-10 h-10 rounded-3xl flex items-center justify-center">

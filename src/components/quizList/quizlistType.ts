@@ -3,11 +3,13 @@ export type quizListType = {
   title: string;
   image: string;
 
-  categories: string[];   // კატეგორიების სახელები
-  difficulty: string;     // მაგალითად "Hard"
+  categories: string[];   
+  difficulty: string;
+  difficulty_color: string;    
 
-  duration: number;       // წუთებში
-  total_users: number;    // რამდენმა მომხმარებელმა გააკეთა
+  duration: number;       
+  total_users: number; 
+  completed_at: string | null; 
 
   status: "Completed" | "Not Completed" | "Guest";
 

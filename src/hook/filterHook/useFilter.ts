@@ -5,13 +5,16 @@ import {
   filtersToSearchParams,
   getInitialFilters,
   hasFilterChanges,
-  parseFiltersFromUrl,
   toggleArrayValue,
 } from "./filterUtils/parseFiltersFromUrl";
 
 export const useFilter = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+
+  const [originalFilters] = useState<FilterRecord>(() =>
+    getInitialFilters(searchParams)
+  );
 
   const [filters, setFilters] = useState<FilterRecord>(() =>
     getInitialFilters(searchParams)
@@ -54,7 +57,6 @@ export const useFilter = () => {
       categories: [],
       levels: [],
     });
-    console.log("object");
   };
 
   const applyFilters = () => {
@@ -62,10 +64,7 @@ export const useFilter = () => {
     navigate(params.toString() ? `/?${params}` : "/");
   };
 
-  const hasChanges = hasFilterChanges(
-    filters,
-    parseFiltersFromUrl(searchParams)
-  );
+  const hasChanges = hasFilterChanges(filters, originalFilters);
 
   return {
     filters,

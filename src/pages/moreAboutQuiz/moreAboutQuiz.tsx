@@ -57,7 +57,7 @@ export default function MoreAboutQuiz() {
                 <div className="flex items-center gap-2">
                   <PointIcon />
                   <p className="text-sm font-family-inter font-semibold text-gray500">
-                    15 Points
+                    {data?.data?.total_score} Points
                   </p>
                 </div>
               </div>
@@ -80,12 +80,14 @@ export default function MoreAboutQuiz() {
                 </div>
               </div>
             </div>
-            {data?.data?.status === "Not Completed" && (
-              <Button
-                type="submit"
-                text="Start quiiz"
-                className="bg-purple rounded-lg w-full text-white font-family-inter font-bold py-4 lg:py-3 mt-10 lg:max-w-83.5"
-              />
+            {data?.data?.status !== "Completed" && (
+              <Link to={`/start/${data?.data?.id}`}>
+                <Button
+                  type="submit"
+                  text="Start quiz"
+                  className="bg-purple rounded-lg w-full text-white font-family-inter font-bold py-4 lg:py-3 mt-10 lg:max-w-83.5"
+                />
+              </Link>
             )}
           </div>
           <img
