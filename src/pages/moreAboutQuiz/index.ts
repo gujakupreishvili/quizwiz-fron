@@ -1,0 +1,1 @@
+export {default as MoreAboutQuiz} from "./moreAboutQuiz"
