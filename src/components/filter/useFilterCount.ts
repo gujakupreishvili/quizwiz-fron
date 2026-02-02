@@ -10,20 +10,14 @@ export const useFilterCount = () => {
   const categories = searchParams.get("categories");
   if (categories) count += categories.split(",").length;
 
-  if (
-    searchParams.get("my_quizzes") === "1" ||
-    searchParams.get("my_quizzes") === "true"
-  ) {
-    count += 1;
-  }
+  const myQuizzes = searchParams.get("my_quizzes");
+  if ( myQuizzes === "true") count += 1;
 
-  if (
-    searchParams.get("not_completed") === "1" ||
-    searchParams.get("not_completed") === "true"
-  ) {
-    count += 1;
-  }
-  return {
-    count,
-  };
+  const notCompleted = searchParams.get("not_completed");
+  if ( notCompleted === "true") count += 1;
+
+  const sort = searchParams.get("sort");
+  if (sort) count += 1;
+
+  return { count };
 };

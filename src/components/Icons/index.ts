@@ -3,8 +3,8 @@ export { default as CancleIcon } from "./cancleIcon";
 export { default as HamburgerIcon } from "./hamburgerIcon";
 export { default as SearchIcon } from "./searchIcon";
 export { default as HeaderLogoIcon } from "./headerLogoIcon";
-export {default as UserIcon} from "./userIcon"
-export {default as LogOutIcon} from "./logoutIcon"
+export { default as UserIcon } from "./userIcon";
+export { default as LogOutIcon } from "./logoutIcon";
 
 //authIcons
 export { default as AlertIcon } from "./alertIcon";
@@ -19,6 +19,7 @@ export { default as HandShakeIcon } from "./handshakeIcon";
 export { default as BadgeIcon } from "./badgeIcon";
 export { default as LampIcon } from "./lampIcon";
 export { default as DiplomaIcon } from "./diplomaIcon";
+export {default as LevleIcon} from "./levelIcon";
 
 // filterIcons
 export { default as SettingsIcon } from "./settingsIcon";
@@ -32,4 +33,18 @@ export { default as WhiteSettingIcon } from "./whiteSettingIcon";
 export { default as ArrowLinkIcon } from "./arrowLinkIcon";
 export { default as BlackBall } from "./blackBall";
 export { default as WomenIcon } from "./womenIcon";
-export {default as QuizWizIcon} from "./quizWizIcon"
+export { default as QuizWizIcon } from "./quizWizIcon";
+
+// moreAbout
+export { default as HashtagIcon } from "./hashtagIcon";
+export { default as PointIcon } from "./pointIcon";
+export { default as RocketIcon } from "./rocketIcon";
+export { default as TimeIcon } from "./timeIcon";
+
+// start Quiiz
+export { default as PinIcon } from "./pinIcon";
+export {default as SuccessIcon} from "./successIcon";
+
+// load More
+export {default as LoadMoreIcon} from "./loadMoreIcon";
+

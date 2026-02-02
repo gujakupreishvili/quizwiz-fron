@@ -9,7 +9,7 @@ export const parseFiltersFromUrl = (
     switch (key) {
       case "my_quizzes":
       case "not_completed":
-        result[key] = value === "true" || value === "1";
+        result[key] = value === "true"; 
         break;
 
       case "sort":
@@ -56,7 +56,7 @@ export const filtersToSearchParams = (
         break;
 
       case typeof value === "boolean" && value === true:
-        params.set(key, "1");
+        params.set(key, value ? "true" : "false");
         break;
 
       case typeof value === "string" && value !== "":
