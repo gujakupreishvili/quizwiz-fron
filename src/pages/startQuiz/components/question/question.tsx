@@ -27,7 +27,7 @@ export default function Questions({
           </div>
 
           {question.points > 1 && (
-            <div className="flex border-[0.5px] border-green500 bg-green100 items-center px-4 py-2 gap-3 rounded-sm w-[90%] mt-5">
+            <div className="flex border-[0.03rem] border-green500 bg-green100 items-center px-4 py-2 gap-3 rounded-sm w-[90%] mt-5">
               <InfoIcon />
               <p className="text-green600 text-xs font-medium font-family-inter">
                 YOU CAN SELECT {question.points} OPTIONS
