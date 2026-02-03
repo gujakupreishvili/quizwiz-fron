@@ -48,3 +48,8 @@ export {default as SuccessIcon} from "./successIcon";
 // load More
 export {default as LoadMoreIcon} from "./loadMoreIcon";
 
+// toastIcons
+export {default as ToastErrorIcon} from "./toastErrorIcon"
+export {default as ToastSuccessIcon} from "./toastSuccessIcon"
+export {default as ToastWarningIcon} from "./toastWarningIcon"
+
