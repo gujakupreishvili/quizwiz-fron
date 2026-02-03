@@ -23,7 +23,7 @@ export const CustomCheckbox = ({
         className={`w-5 h-5 rounded-4xl border-2 flex items-center justify-center transition-colors cursor-pointer ${
           variant === "primary"
             ? checked
-              ? "bg-[#4B69FD] border-[#4B69FD]"
+              ? "bg-purple border-purple"
               : "border-gray-300 bg-white"
             : checked
             ? "bg-black border-black"
