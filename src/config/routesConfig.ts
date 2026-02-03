@@ -9,5 +9,5 @@ export const ROUTES = {
   START: "/start/:id",
   ABOUT: "/about/:id",
   NOTFOUND: "/notFound",
-  INTERNAL: "/InternalError",
+  INTERNAL: "/internalError",
 };

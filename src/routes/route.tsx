@@ -1,4 +1,4 @@
-import { QuizList } from "@/components";
+import { InternalErrorIcon, NotFoundIcon, QuizList } from "@/components";
 import { ROUTES } from "@/config";
 import { MainLayout } from "@/layout";
 import {
@@ -10,9 +10,8 @@ import {
   MoreAboutQuiz,
   StartQuiz,
 } from "@/pages";
-import InternalError from "@/pages/internalError/internalError";
+import ErrorPage from "@/pages/errorPage/errorPage";
 import LandingPage from "@/pages/landingPage/landingPage";
-import NotFound from "@/pages/notFound/notFound";
 
 export const Route = [
   { path: ROUTES.SIGNUP, element: <SignUp /> },
@@ -30,9 +29,28 @@ export const Route = [
       { path: ROUTES.LANDIGN, element: <LandingPage /> },
       ,
       { path: ROUTES.ABOUT, element: <MoreAboutQuiz /> },
-      { path: ROUTES.NOTFOUND, element: <NotFound /> },
-      { path: "*", element: <NotFound /> },
-      {path: ROUTES.INTERNAL, element: <InternalError />}
+      {
+        path: ROUTES.NOTFOUND,
+        element: (
+          <ErrorPage title="Oops!" errorCode="404" icon={NotFoundIcon} />
+        ),
+      },
+      {
+        path: "*",
+        element: (
+          <ErrorPage title="Oops!" errorCode="404" icon={NotFoundIcon} />
+        ),
+      },
+      {
+        path: ROUTES.INTERNAL,
+        element: (
+          <ErrorPage
+            title=" Internal server"
+            errorCode="500"
+            icon={InternalErrorIcon}
+          />
+        ),
+      },
     ],
   },
 ];
