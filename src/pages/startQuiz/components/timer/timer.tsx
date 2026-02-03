@@ -7,12 +7,10 @@ import {
   TimeIcon,
 } from "@/components";
 import type { TimerType } from "./timerType";
+import { countAnsweredQuestions } from "./useAnsweredCount";
 
 export default function Timer({ handleSubmit,  timeFormatted , totalQuestions, selectedAnswers   }: TimerType) {
-  const answeredCount = Object.values(selectedAnswers ?? {}).filter(
-    (arr) => arr.length > 0
-  ).length;
-
+  const answeredCount = countAnsweredQuestions(selectedAnswers);
   
   return (
     <div className="mb-65.5 z-20 lg:hidden ">
