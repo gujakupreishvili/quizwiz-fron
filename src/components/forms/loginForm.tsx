@@ -1,6 +1,5 @@
-import { Button, EyeIcon, Input } from "@/components";
+import { Button, CustomCheckbox, EyeIcon, Input } from "@/components";
 import { useLogin } from "@/hook";
-import { CustomCheckbox } from "../customCheckbox/customCheckbox";
 import { useState } from "react";
 
 export default function LoginForm() {
