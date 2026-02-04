@@ -1,10 +1,8 @@
 import { Button, CustomCheckbox, EyeIcon, Input } from "@/components";
 import { useLogin } from "@/hook";
-import { useState } from "react";
 
 export default function LoginForm() {
-  const [rememberMe, setRememberMe] = useState(false);
-  const { onSubmit, handleSubmit, register, errors } = useLogin();
+  const { onSubmit, handleSubmit, register, errors, rememberMe, setRememberMe } = useLogin();
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}

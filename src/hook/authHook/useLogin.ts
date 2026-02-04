@@ -9,9 +9,11 @@ import { toast } from "react-toastify";
 import { loginRequest } from "@/services/loginRequest";
 import { useNavigate } from "react-router-dom";
 import { ROUTES, STORAGE_KEYS } from "@/config";
+import { useState } from "react";
 
 export const useLogin = () => {
   const navigate = useNavigate();
+  const [rememberMe, setRememberMe] = useState(false);
   const {
     register,
     handleSubmit,
@@ -25,7 +27,11 @@ export const useLogin = () => {
     mutationFn: loginRequest,
     onSuccess: (response: AxiosResponse<LoginResponseType>) => {
       reset();
-      localStorage.setItem(STORAGE_KEYS.TOKEN, response.data.token);
+      
+      const shouldRemember = response.data.remember_me ?? rememberMe;
+      const storage = shouldRemember ? localStorage : sessionStorage;
+      storage.setItem(STORAGE_KEYS.TOKEN, response.data.token);
+      
       toast.success(response.data.message || "Login successful!");
       navigate(ROUTES.HOME);
     },
@@ -35,7 +41,11 @@ export const useLogin = () => {
   });
 
   const onSubmit = (data: TSLoginSchema) => {
-    loginMutation.mutate(data);
+    const loginData = {
+      ...data,
+      remember_me: rememberMe,
+    };
+    loginMutation.mutate(loginData);
   };
 
   return {
@@ -46,5 +56,7 @@ export const useLogin = () => {
     isLoading: loginMutation.isPending,
     isError: loginMutation.isError,
     error: loginMutation.error,
+    rememberMe,
+    setRememberMe,
   };
 };
