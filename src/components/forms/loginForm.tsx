@@ -1,5 +1,7 @@
 import { Button, CustomCheckbox, EyeIcon, Input } from "@/components";
+import { ROUTES } from "@/config";
 import { useLogin } from "@/hook";
+import { Link } from "react-router-dom";
 
 export default function LoginForm() {
   const { onSubmit, handleSubmit, register, errors, rememberMe, setRememberMe } = useLogin();
@@ -31,10 +33,10 @@ export default function LoginForm() {
               onChange={() => setRememberMe(!rememberMe)}
               variant="secondary"
             />
-            <p>Remember for 30 days</p>
+            <p className="text-sm font-family-inter font-normal text-gray700">Remember for 30 days</p>
           </div>
         </div>
-        <p>Forgot Password?</p>
+        <Link to={ROUTES.FORGOTPASSWORD} className="text-sm font-family-inter font-normal text-gray700">Forgot Password?</Link>
       </div>
       <Button
         type="submit"

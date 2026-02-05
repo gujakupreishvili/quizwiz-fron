@@ -9,13 +9,14 @@ import {
 } from "@/components";
 import SimilarQuiz from "@/components/similarQuiz/similarQuiz";
 import { Link } from "react-router-dom";
+import { ROUTES } from "@/config";
 
 export default function MoreAboutQuiz() {
   const { data } = useAbout();
 
   return (
     <>
-      <Link to="/" className="px-24 hidden lg:flex gap-2 items-center py-6">
+      <Link to={ROUTES.LIST} className="px-24 hidden lg:flex gap-2 items-center py-6">
         <ArrowIconLeft />
         <p className="text-sm text-gray500 font-family-inter font-medium ">
           back

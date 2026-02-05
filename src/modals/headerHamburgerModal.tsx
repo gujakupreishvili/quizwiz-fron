@@ -1,7 +1,9 @@
 import { Button, CancleIcon, HeaderLogoIcon, UserIcon } from "@/components";
 import { useAllLogOutLogic } from "@/components/logOut/useAllLogoutlogic";
+import { ROUTES } from "@/config";
 
 import type { HeaderHamburgerModalPropsType } from "@/types";
+import { Link } from "react-router-dom";
 
 export default function HeaderHamburgerModal({
   setCheckHamburger,
@@ -21,9 +23,12 @@ export default function HeaderHamburgerModal({
           />
         </div>
 
-        <p className="py-5 border-b border-gray font-family-inter font-semibold text-gray900 text-lg">
+        <Link
+          to={ROUTES.LIST}
+          className="py-5 border-b border-gray font-family-inter font-semibold text-gray900 text-lg"
+        >
           Quizzes
-        </p>
+        </Link>
         {loggedIn ? (
           <>
             <div className="flex my-5 items-center border-b border-gray300 pb-5 gap-3">
@@ -45,16 +50,20 @@ export default function HeaderHamburgerModal({
           </>
         ) : (
           <>
-            <Button
-              type="button"
-              text="Sign up"
-              className="w-full bg-black text-white text-sm font-family-raleway font-bold py-3 rounded-sm mt-5"
-            />
-            <Button
-              type="button"
-              text="Log in"
-              className="w-full bg-lightGray text-purple py-2 rounded-sm mt-6"
-            />
+            <Link to={ROUTES.SIGNUP}>
+              <Button
+                type="button"
+                text="Sign up"
+                className="w-full bg-black text-white text-sm font-family-raleway font-bold py-3 rounded-sm mt-5"
+              />
+            </Link>
+            <Link to={ROUTES.LOGIN}>
+              <Button
+                type="button"
+                text="Log in"
+                className="w-full bg-lightGray text-purple py-2 rounded-sm mt-6"
+              />
+            </Link>
           </>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { ROUTES } from '@/config';
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import type { FilterRecord } from "./filterHookType";
@@ -7,10 +8,12 @@ import {
   hasFilterChanges,
   toggleArrayValue,
 } from "./filterUtils/parseFiltersFromUrl";
+import { useAuth } from "@/hook/authHook/useAuth";
 
 export const useFilter = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const isLoggedIn = useAuth();
 
   const [originalFilters] = useState<FilterRecord>(() =>
     getInitialFilters(searchParams)
@@ -61,7 +64,7 @@ export const useFilter = () => {
 
   const applyFilters = () => {
     const params = filtersToSearchParams(filters);
-    navigate(params.toString() ? `/?${params}` : "/");
+    navigate(params.toString() ? `/list?${params}` : ROUTES.LIST);
   };
 
   const hasChanges = hasFilterChanges(filters, originalFilters);
@@ -75,5 +78,6 @@ export const useFilter = () => {
     clearAll,
     applyFilters,
     hasChanges,
+    isLoggedIn,
   };
 };

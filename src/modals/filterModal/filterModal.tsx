@@ -20,9 +20,10 @@ export default function FilterModal() {
     setStringFilter,
     searchText,
     setSearchText,
+    isLoggedIn,
   } = useFilterModalManager();
   return (
-    <div className=" hidden lg:flex flex-col absolute right-25 -bottom-135 w-[70%] bg-white border border-black rounded-xl p-4 ">
+    <div className=" hidden lg:flex flex-col absolute right-25 top-17 z-30 w-[70%] bg-white border border-black rounded-xl p-4  ">
       <div className="pb-4 bg-lightGray w-full rounded-xl py-4 pl-4 pr-7 flex items-center gap-4">
         <Button
           icon={WhiteSettingIcon}
@@ -37,6 +38,7 @@ export default function FilterModal() {
       </div>
       <div className="flex  w-full gap-3">
         <div className="w-[65%] border border-gray300 rounded-lg">
+          {isLoggedIn && 
           <FilterToggle
             filters={{
               my_quizzes: filters.my_quizzes as boolean,
@@ -44,6 +46,7 @@ export default function FilterModal() {
             }}
             toggleBooleanFilter={toggleFilter}
           />
+          }
           <FilterLevels
             selectedLevels={filters.levels as number[]}
             onToggle={(id) => toggleFilter("levels", id)}

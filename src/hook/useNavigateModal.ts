@@ -5,7 +5,7 @@ export const useNavigateModal = () => {
   const navigate = useNavigate();
 
   const handleOverlayClick = () => {
-    navigate(ROUTES.HOME);
+    navigate(ROUTES.LIST);
   };
 
   const handleContentClick = (e: React.MouseEvent) => {
