@@ -8,4 +8,6 @@ export const ROUTES = {
   LANDIGN: "/landing",
   START: "/start/:id",
   ABOUT: "/about/:id",
+  NOTFOUND: "/notFound",
+  INTERNAL: "/internalError",
 };

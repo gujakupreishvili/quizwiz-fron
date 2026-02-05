@@ -9,8 +9,11 @@ import { Categories } from "../categories";
 import { Link, useOutletContext } from "react-router-dom";
 import { useQuizSearchFilter } from "@/hook/filterHook/useQuizSearchFilter";
 import { Button, LoadMoreIcon } from "@/components";
+import { useNavigate } from "react-router-dom";
+import { handleAxiosError } from "@/utils/handleError/handleError";
 
 export default function QuizList() {
+  const navigate = useNavigate();
   const { searchText } = useOutletContext<{ searchText: string }>();
   const {
     quizzes: allQuizzes,
@@ -18,11 +21,17 @@ export default function QuizList() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
+    error,
   } = useAllQuiz();
   const { filteredItems: quizzes, isEmpty } = useQuizSearchFilter(
     allQuizzes,
     searchText
   );
+
+  if (error) {
+    handleAxiosError(error, navigate);
+    return null;
+  }
 
   if (isLoading) {
     return (
