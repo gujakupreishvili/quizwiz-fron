@@ -48,3 +48,5 @@ export {default as SuccessIcon} from "./successIcon";
 // load More
 export {default as LoadMoreIcon} from "./loadMoreIcon";
 
+
+export {default as CheckboIcon} from "./checkboxIcon"

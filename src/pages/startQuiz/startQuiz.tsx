@@ -5,33 +5,30 @@ import FinishedQuiz from "@/modals/finishedQuiz/finishedQuiz";
 import DesktopTimer from "./components/desktopTimer/desktopTimer";
 import Questions from "./components/question/question";
 export default function StartQuiz() {
-  const {
-    handleSubmit,
-    formatTime,
-    currentQuestionIndex,
-    totalQuestions,
-    showModal,
-    quizResult,
-    closeModal,
-  } = useQuizInput();
+  const quiz = useQuizInput();
+
   return (
     <div>
       <Timer
-        handleSubmit={handleSubmit}
-        timeFormatted={formatTime}
-        currentQuestion={currentQuestionIndex + 1}
-        totalQuestions={totalQuestions}
+        handleSubmit={quiz.handleSubmit}
+        timeFormatted={quiz.formatTime}
+        totalQuestions={quiz.totalQuestions}
+        selectedAnswers={quiz.selectedAnswers}
       />
       <Title />
       <div className="flex items-center w-full justify-between px-2">
-       <Questions />
+        <Questions
+          data={quiz.data?.data.questions || []}
+          selectedAnswers={quiz.selectedAnswers}
+          toggleAnswer={quiz.toggleAnswer}
+        />
         <DesktopTimer
-          handleSubmit={handleSubmit}
-          timeFormatted={formatTime}
+          handleSubmit={quiz.handleSubmit}
+          timeFormatted={quiz.formatTime}
         />
       </div>
-      {showModal && (
-        <FinishedQuiz result={quizResult!} closeModal={closeModal} />
+      {quiz.showModal && (
+        <FinishedQuiz result={quiz.quizResult!} closeModal={quiz.closeModal} />
       )}
     </div>
   );
