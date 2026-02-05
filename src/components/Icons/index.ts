@@ -19,7 +19,7 @@ export { default as HandShakeIcon } from "./handshakeIcon";
 export { default as BadgeIcon } from "./badgeIcon";
 export { default as LampIcon } from "./lampIcon";
 export { default as DiplomaIcon } from "./diplomaIcon";
-export {default as LevleIcon} from "./levelIcon";
+export { default as LevleIcon } from "./levelIcon";
 
 // filterIcons
 export { default as SettingsIcon } from "./settingsIcon";
@@ -43,13 +43,14 @@ export { default as TimeIcon } from "./timeIcon";
 
 // start Quiiz
 export { default as PinIcon } from "./pinIcon";
-export {default as SuccessIcon} from "./successIcon";
+export { default as SuccessIcon } from "./successIcon";
 
 // load More
-export {default as LoadMoreIcon} from "./loadMoreIcon";
+export { default as LoadMoreIcon } from "./loadMoreIcon";
 
 // toastIcons
-export {default as ToastErrorIcon} from "./toastErrorIcon"
-export {default as ToastSuccessIcon} from "./toastSuccessIcon"
-export {default as ToastWarningIcon} from "./toastWarningIcon"
+export { default as ToastErrorIcon } from "./toastErrorIcon";
+export { default as ToastSuccessIcon } from "./toastSuccessIcon";
+export { default as ToastWarningIcon } from "./toastWarningIcon";
 
+export { default as CheckboIcon } from "./checkboxIcon";

@@ -7,8 +7,11 @@ import {
   TimeIcon,
 } from "@/components";
 import type { TimerType } from "./timerType";
+import { countAnsweredQuestions } from "./useAnsweredCount";
 
-export default function Timer({ handleSubmit,  timeFormatted , totalQuestions, currentQuestion  }: TimerType) {
+export default function Timer({ handleSubmit,  timeFormatted , totalQuestions, selectedAnswers   }: TimerType) {
+  const answeredCount = countAnsweredQuestions(selectedAnswers);
+  
   return (
     <div className="mb-65.5 z-20 lg:hidden ">
       <div className="flex fixed top-0 w-full bg-lightGray  z-20 shadow-sm shadwo-black flex-col px-5 gap-4 py-8 ">
@@ -34,7 +37,7 @@ export default function Timer({ handleSubmit,  timeFormatted , totalQuestions, c
               Question
             </p>
             <p className="text-green font-family-inter text font-bold  text-sm">
-            {currentQuestion}/{totalQuestions}
+            {answeredCount}/{totalQuestions}
             </p>
           </div>
         </div>

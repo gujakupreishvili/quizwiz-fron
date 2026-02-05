@@ -22,7 +22,7 @@ export default function FilterModal() {
     setSearchText,
   } = useFilterModalManager();
   return (
-    <div className=" hidden lg:flex flex-col absolute right-25 -bottom-115 w-[70%] bg-white border border-black rounded-xl p-4 ">
+    <div className=" hidden lg:flex flex-col absolute right-25 -bottom-135 w-[70%] bg-white border border-black rounded-xl p-4 ">
       <div className="pb-4 bg-lightGray w-full rounded-xl py-4 pl-4 pr-7 flex items-center gap-4">
         <Button
           icon={WhiteSettingIcon}

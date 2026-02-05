@@ -12,7 +12,6 @@ export const useQuizInput = () => {
   const [selectedAnswers, setSelectedAnswers] = useState<{
     [key: number]: number[];
   }>({});
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [showModal, setShowModal] = useState(false);
 
   const quizDuration = data?.data?.duration || 0;
@@ -76,7 +75,6 @@ export const useQuizInput = () => {
   const closeModal = () => {
     setShowModal(false);
     setSelectedAnswers({});
-    setCurrentQuestionIndex(0);
   };
 
   return {
@@ -86,8 +84,6 @@ export const useQuizInput = () => {
     handleSubmit,
     timeRemaining,
     formatTime,
-    currentQuestionIndex,
-    setCurrentQuestionIndex,
     totalQuestions: data?.data?.questions?.length || 0,
     showModal,
     quizResult,
