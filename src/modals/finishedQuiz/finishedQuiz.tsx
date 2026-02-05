@@ -1,6 +1,7 @@
 import { Button, SuccessIcon } from "@/components";
 import type { FinishedQuizProps,  } from "./finishedtype";
 import { Link } from "react-router-dom";
+import { ROUTES } from "@/config";
 
 export default function FinishedQuiz({result, closeModal }: FinishedQuizProps) {
 
@@ -58,7 +59,7 @@ export default function FinishedQuiz({result, closeModal }: FinishedQuizProps) {
             {result.data?.score ?? ""} 
           </p>
         </div>
-        <Link to="/" className="w-full">
+        <Link to={ROUTES.LIST} className="w-full">
         <Button  onClick={closeModal} type="button" className="bg-purple w-full text-white font-family-inter font-semibold rounded-lg h-11 mb-6 " text="Back to home"/>
         </Link>
       </div>

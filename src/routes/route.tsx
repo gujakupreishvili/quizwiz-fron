@@ -12,6 +12,7 @@ import {
 } from "@/pages";
 import ErrorPage from "@/pages/errorPage/errorPage";
 import LandingPage from "@/pages/landingPage/landingPage";
+import { Navigate } from "react-router-dom";
 
 export const Route = [
   { path: ROUTES.SIGNUP, element: <SignUp /> },
@@ -25,9 +26,8 @@ export const Route = [
     path: ROUTES.HOME,
     element: <MainLayout />,
     children: [
-      { index: true, element: <QuizList /> },
-      { path: ROUTES.LANDIGN, element: <LandingPage /> },
-      ,
+      { index: true, element: <LandingPage  /> },
+      { path: ROUTES.LIST, element: <QuizList /> },
       { path: ROUTES.ABOUT, element: <MoreAboutQuiz /> },
       {
         path: ROUTES.NOTFOUND,

@@ -3,6 +3,7 @@ import { ArrowIconLeft, SignUpImg } from "@/components";
 
 import SignUpForm from "@/components/forms/signUpForm";
 import SignUpModal from "@/modals/signUpModal/signUpModal";
+import { ROUTES } from "@/config";
 
 export default function SignUp() {
   return (
@@ -12,12 +13,12 @@ export default function SignUp() {
         <SignUpImg />
       </div>
       <div className="w-1/2 flex flex-col ml-13.25">
-        <div className="flex items-center gap-2 mt-11 mb-8">
+        <Link to={ROUTES.LIST} className="flex items-center gap-2 mt-11 mb-8">
           <ArrowIconLeft />
           <p className="text-sm text-gray500 font-family-inter font-medium">
             Back
           </p>
-        </div>
+        </Link>
         <h1 className="text-3xl font-extrabold font-family-raleway text-black mb-10 pl-7.25">
           Create account
         </h1>

@@ -33,7 +33,7 @@ export const useLogin = () => {
       storage.setItem(STORAGE_KEYS.TOKEN, response.data.token);
       
       toast.success(response.data.message || "Login successful!");
-      navigate(ROUTES.HOME);
+      navigate(ROUTES.LIST);
     },
     onError: (error: AxiosError<ErrorType>) => {
       toast.error(error.response?.data.message || "Something went wrong");

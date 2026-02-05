@@ -1,3 +1,4 @@
+import { ROUTES } from '@/config';
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import type { FilterRecord } from "./filterHookType";
@@ -61,7 +62,7 @@ export const useFilter = () => {
 
   const applyFilters = () => {
     const params = filtersToSearchParams(filters);
-    navigate(params.toString() ? `/?${params}` : "/");
+    navigate(params.toString() ? `/list?${params}` : ROUTES.LIST);
   };
 
   const hasChanges = hasFilterChanges(filters, originalFilters);

@@ -5,9 +5,9 @@ export const ROUTES = {
   RESETPASSWORD: "/resetPassword",
   HOME: "/",
   FILTER: "/filters",
-  LANDIGN: "/landing",
   START: "/start/:id",
   ABOUT: "/about/:id",
   NOTFOUND: "/notFound",
   INTERNAL: "/internalError",
+  LIST: "/list"
 };

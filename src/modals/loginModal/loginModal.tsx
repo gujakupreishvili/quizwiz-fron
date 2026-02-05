@@ -1,5 +1,7 @@
 import LoginForm from "@/components/forms/loginForm";
+import { ROUTES } from "@/config";
 import { useNavigateModal } from "@/hook";
+import { Link } from "react-router-dom";
 
 export default function LoginModal() {
   const {handleContentClick, handleOverlayClick} = useNavigateModal()
@@ -12,14 +14,14 @@ export default function LoginModal() {
         className='bg-white h-[70vh] rounded-tr-3xl rounded-tl-3xl flex flex-col items-center w-full px-6'
         onClick={handleContentClick} 
       >
-        <div onClick={handleOverlayClick} className="h-1 w-8.5 rounded-[100px] bg-gray500 mt-4 mb-12" ></div>
-        <div className="flex">
+        <div onClick={handleOverlayClick} className="h-1 w-8.5 z-20 absolute  rounded-[100px] bg-gray500 mt-4 " ></div>
+        <div className="flex mt-12">
           <h1 className="text-3xl font-extrabold font-family-raleway text-black">Hi, Welcome!</h1>
         </div>
         <h3 className="mt-6 flex gap-3 mb-10">
           Do not have an account?
           <div>
-            <span className="text-purple">Sign up</span>
+            <Link to={ROUTES.SIGNUP} className="text-purple">Sign up</Link>
           </div>
         </h3>
         <LoginForm />
