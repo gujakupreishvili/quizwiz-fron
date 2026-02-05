@@ -1,0 +1,174 @@
+/* Toast Container */
+.custom-toast-container {
+  width: 343px !important;
+}
+
+/* Warning Toast - Yellow */
+.Toastify__toast--warning {
+  background: #2A2D35 !important;
+  border-radius: 8px !important;
+  padding: 16px !important;
+  box-shadow: 
+    0px 8px 16px 0px rgba(0, 0, 0, 0.20),
+    0px 30px 30px 0px rgba(0, 0, 0, 0.12) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.Toastify__toast--warning::before {
+  content: '' !important;
+  position: absolute !important;
+  left: -50px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 150px !important;
+  height: 150px !important;
+  background: radial-gradient(circle, rgba(255, 212, 38, 0.15) 0%, rgba(255, 212, 38, 0) 60%) !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+.Toastify__toast--warning .Toastify__toast-body {
+  padding: 0 !important;
+  color: #FFFFFF !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Error Toast - Red/Pink */
+.Toastify__toast--error {
+  background: #2A2D35 !important;
+  border-radius: 8px !important;
+  padding: 16px !important;
+  box-shadow: 
+    0px 8px 16px 0px rgba(0, 0, 0, 0.20),
+    0px 30px 30px 0px rgba(0, 0, 0, 0.12) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.Toastify__toast--error::before {
+  content: '' !important;
+  position: absolute !important;
+  left: -50px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 150px !important;
+  height: 150px !important;
+  background: radial-gradient(circle, rgba(240, 66, 72, 0.15) 0%, rgba(240, 66, 72, 0) 60%) !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+.Toastify__toast--error .Toastify__toast-body {
+  padding: 0 !important;
+  color: #FFFFFF !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Success Toast - Green */
+.Toastify__toast--success {
+  background: #2A2D35 !important;
+  border-radius: 8px !important;
+  padding: 16px !important;
+  box-shadow: 
+    0px 8px 16px 0px rgba(0, 0, 0, 0.20),
+    0px 30px 30px 0px rgba(0, 0, 0, 0.12) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.Toastify__toast--success::before {
+  content: '' !important;
+  position: absolute !important;
+  left: -50px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 150px !important;
+  height: 150px !important;
+  background: radial-gradient(circle, rgba(0, 223, 128, 0.15) 0%, rgba(0, 223, 128, 0) 60%) !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+.Toastify__toast--success .Toastify__toast-body {
+  padding: 0 !important;
+  color: #FFFFFF !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Hide Close Button */
+.Toastify__close-button {
+  display: none !important;
+}
+
+/* Progress Bar Container */
+.Toastify__progress-bar-container {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 4px !important;
+  z-index: 1 !important;
+  border-radius: 0 0 8px 8px !important;
+  overflow: hidden !important;
+}
+
+/* Progress Bar Colors */
+.Toastify__progress-bar--warning {
+  background: #FFD21E !important;
+  height: 4px !important;
+}
+
+.Toastify__progress-bar--error {
+  background: #F04349 !important;
+  height: 4px !important;
+}
+
+.Toastify__progress-bar--success {
+  background: #00DF80 !important;
+  height: 4px !important;
+}
+
+/* Icon spacing */
+.Toastify__toast-icon {
+  width: 32px !important;
+  min-width: 32px !important;
+  margin-right: 12px !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Toast text styling */
+.Toastify__toast-body {
+  color: #FFFFFF !important;
+}
+
+.Toastify__toast-body > div {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #FFFFFF !important;
+}
+/* Toast text styling */
+.Toastify__toast {
+  color: #FFFFFF !important;
+}
+
+.Toastify__toast-body {
+  color: #FFFFFF !important;
+}
+
+.Toastify__toast-body > div {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #FFFFFF !important;
+}
+
+/* Force white color on all text elements */
+.Toastify__toast * {
+  color: #FFFFFF !important;
+}

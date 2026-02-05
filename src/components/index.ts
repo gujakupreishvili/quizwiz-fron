@@ -15,3 +15,4 @@ export * from "./fillterButtons.tsx";
 export * from "./filterInput";
 export * from "./similarQuiz";
 export * from "./logOut"
+export * from "./customCheckbox"
