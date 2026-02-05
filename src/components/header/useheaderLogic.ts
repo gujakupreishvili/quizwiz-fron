@@ -1,26 +1,26 @@
-import { useIsLoggedIn } from "@/hook";
+import { useAuth } from "@/hook/authHook/useAuth";
 import { useState } from "react";
 
 export const useHeaderLogic = () => {
-  const [logout, setLogout] = useState(false);
   const [checkHamburger, setCheckHamburger] = useState(false);
+  const [logoutOpen, setLogoutOpen] = useState(false);
 
-  const loggedIn = useIsLoggedIn();
+  const loggedIn = useAuth();
 
-  const handleLgoutToogle = () => {
-    setLogout(!logout);
+  const handleLogoutToggle = () => {
+    setLogoutOpen((prev) => !prev);
   };
 
-  const handleHamburgerToogle = () => {
-    setCheckHamburger(!checkHamburger);
+  const closeLogout = () => {
+    setLogoutOpen(false);
   };
 
   return {
-    logout,
-    setCheckHamburger,
-    handleLgoutToogle,
-    handleHamburgerToogle,
     checkHamburger,
+    setCheckHamburger,
     loggedIn,
+    logoutOpen,
+    handleLogoutToggle,
+    closeLogout,
   };
 };
