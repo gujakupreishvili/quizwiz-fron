@@ -8,7 +8,7 @@ import {
   hasFilterChanges,
   toggleArrayValue,
 } from "./filterUtils/parseFiltersFromUrl";
-import { useAuth } from '../authHook/useAuth';
+import { useAuth } from "@/hook/authHook/useAuth";
 
 export const useFilter = () => {
   const [searchParams] = useSearchParams();
