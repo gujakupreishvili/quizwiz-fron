@@ -1,1 +1,1 @@
-export const GET_USER_INFO ="GetUser"
+export const GET_USER_INFO_QUERY_KEY ="GetUser"
