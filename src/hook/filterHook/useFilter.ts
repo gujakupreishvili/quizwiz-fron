@@ -8,10 +8,12 @@ import {
   hasFilterChanges,
   toggleArrayValue,
 } from "./filterUtils/parseFiltersFromUrl";
+import { useAuth } from '../authHook/useAuth';
 
 export const useFilter = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const isLoggedIn = useAuth();
 
   const [originalFilters] = useState<FilterRecord>(() =>
     getInitialFilters(searchParams)
@@ -76,5 +78,6 @@ export const useFilter = () => {
     clearAll,
     applyFilters,
     hasChanges,
+    isLoggedIn,
   };
 };

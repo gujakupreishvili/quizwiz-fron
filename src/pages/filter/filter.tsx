@@ -20,6 +20,7 @@ export default function Filter() {
     applyFilters,
     clearAll,
     setStringFilter,
+    isLoggedIn,
   } = useFilter();
   const { searchText, setSearchText } = useFilterInput();
 
@@ -41,13 +42,15 @@ export default function Filter() {
         />
       ) : (
         <>
-          <FilterToggle
-            filters={{
-              my_quizzes: filters.my_quizzes as boolean,
-              not_completed: filters.not_completed as boolean,
-            }}
-            toggleBooleanFilter={toggleFilter}
-          />
+          {isLoggedIn && (
+            <FilterToggle
+              filters={{
+                my_quizzes: filters.my_quizzes as boolean,
+                not_completed: filters.not_completed as boolean,
+              }}
+              toggleBooleanFilter={toggleFilter}
+            />
+          )}
           <FilterLevels
             selectedLevels={filters.levels as number[]}
             onToggle={(id) => toggleFilter("levels", id)}

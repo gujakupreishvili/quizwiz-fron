@@ -14,6 +14,7 @@ import { useState } from "react";
 export const useLogin = () => {
   const navigate = useNavigate();
   const [rememberMe, setRememberMe] = useState(false);
+  
   const {
     register,
     handleSubmit,
@@ -28,9 +29,8 @@ export const useLogin = () => {
     onSuccess: (response: AxiosResponse<LoginResponseType>) => {
       reset();
       
-      const shouldRemember = response.data.remember_me ?? rememberMe;
-      const storage = shouldRemember ? localStorage : sessionStorage;
-      storage.setItem(STORAGE_KEYS.TOKEN, response.data.token);
+      localStorage.setItem(STORAGE_KEYS.TOKEN, response.data.token);
+      window.dispatchEvent(new Event("authStatusChanged"));
       
       toast.success(response.data.message || "Login successful!");
       navigate(ROUTES.LIST);
