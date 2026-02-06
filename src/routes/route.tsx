@@ -12,7 +12,6 @@ import {
 } from "@/pages";
 import ErrorPage from "@/pages/errorPage/errorPage";
 import LandingPage from "@/pages/landingPage/landingPage";
-import { Navigate } from "react-router-dom";
 
 export const Route = [
   { path: ROUTES.SIGNUP, element: <SignUp /> },
