@@ -1,4 +1,6 @@
+import type { Dispatch, SetStateAction } from "react";
+
 export type HeaderProps = {
   searchText: string;
-  setSearchText: (text: string) => VoidFunction
+  setSearchText: Dispatch<SetStateAction<string>>
 }
