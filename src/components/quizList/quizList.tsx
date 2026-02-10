@@ -62,8 +62,15 @@ export default function QuizList() {
                   alt="Quiz image"
                 />
                 <div className="flex flex-col px-7 py-8">
-                  <p className="text-sm font-family-inter font-semibold text-purple pb-3">
-                    {quiz.categories.map((res) => res)}
+                  <p className="text-sm font-family-inter flex items-center gap-2 font-semibold text-purple pb-3">
+                    {quiz.categories.map((res, index) => (
+                      <span key={index} className="flex items-center gap-2">
+                        {res}
+                        {index < quiz.categories.length - 1 && (
+                          <div className="w-1 h-1 rounded-full bg-gray-300"></div>
+                        )}
+                      </span>
+                    ))}
                   </p>
                   <h2 className="text-2xl font-family-inter font-semibold text-gray900">
                     {quiz.title}
