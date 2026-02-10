@@ -1,12 +1,13 @@
 import { Button, CancleIcon, type FillterButtonProps } from "@/components";
 
-export default function FilterButton({ onApply, onClear }: FillterButtonProps) {
+export default function FilterButton({ onApply, onClear, hasChanges = true  }: FillterButtonProps) {
   return (
     <div className="fixed lg:static bg-white lg:bg-inherit w-full lg:w-[30%] bottom-0 py-6 lg:py-0 flex justify-center gap-5 px-5 lg:px-0  lg:shadow-noen shadow-xl lg:shadow-none shadow-black lg:items-center">
       <Button
-        type={"submit"}
+        type="button"
         onClick={onApply}
         text="Confrim"
+        disabled={!hasChanges}
         className="w-[65%] lg:w-[40%] h-15 lg:h-10 bg-purple text-white rounded-[0.625rem] text-lg lg:text-sm font-family-inter font-semibold"
       />
       <Button

@@ -33,7 +33,7 @@ export default function FilterModal() {
         />
         <FilterInput value={searchText} onChange={setSearchText} />
         {hasChanges && (
-          <FilterButton onApply={applyFilters} onClear={clearAll} />
+          <FilterButton onApply={applyFilters} onClear={clearAll}   hasChanges={hasChanges}  />
         )}
       </div>
       <div className="flex  w-full gap-3">
