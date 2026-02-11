@@ -8,10 +8,10 @@ export default function SearchInput({ searchText, setSearchText }: searchInputpr
 
   return (
     <div
-      className={`flex items-center gap-2 transition-all ${
+      className={`flex items-center gap-2 transition-all duration-400  ${
         searchText
-          ? "border border-gray300 rounded-lg px-3 py-1.5 shadow-md lg:w-64 w-40"
-          : "lg:w-auto w-20"
+          ? "rounded-lg px-3 py-1.5 shadow-md lg:w-64 w-40"
+          : "lg:w-20 w-20"
       }`}
     >
       <SearchIcon />
