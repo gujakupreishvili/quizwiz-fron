@@ -12,7 +12,7 @@ export default function HeaderHamburgerModal({
     setCheckHamburger(false)
   );
   return (
-    <div className="absolute h-screen bg-black/8 backdrop-blur-xs w-full z-10">
+    <div className="fixed h-screen bg-black/8 backdrop-blur-xs w-full z-10">
       <div className="bg-white w-3/4 px-6 pt-6 pb-8 max-w-90 shadow-xs">
         <div className="flex items-center justify-between pb-5 border-b border-gray">
           <HeaderLogoIcon />
