@@ -30,9 +30,9 @@ export default function LandingPage() {
                 <h3 className="text-[5rem] font-family-raleway font-black text-white">
                   200+{" "}
                 </h3>
-                <p className="flex underline text-white font-black font-family-raleway text-5xl items-center gap-5">
+                <p className="flex underline lg:no-underline text-white font-black font-family-raleway text-5xl items-center gap-5">
                   Quiz games{" "}
-                  <span>
+                  <span className="lg:hidden">
                     <ArrowLinkIcon />
                   </span>
                 </p>
@@ -43,9 +43,9 @@ export default function LandingPage() {
                 <h3 className="text-[5rem] font-family-raleway font-black text-white">
                   25+{" "}
                 </h3>
-                <p className="flex underline text-white font-black font-family-raleway text-5xl items-center gap-5">
+                <p className="flex underline lg:no-underline text-white font-black font-family-raleway text-5xl items-center gap-5">
                   Different <br className="lg:hidden" /> genre{" "}
-                  <span>
+                  <span className="lg:hidden">
                     <ArrowLinkIcon />
                   </span>
                 </p>
