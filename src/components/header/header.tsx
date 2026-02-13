@@ -1,10 +1,10 @@
 import {
   HamburgerIcon,
-  SearchIcon,
   HeaderLogoIcon,
   Button,
   UserIcon,
   LogOut,
+  SearchInput,
 } from "@/components";
 import { HeaderHamburgerModal } from "@/modals";
 import { useHeaderLogic } from "./useheaderLogic";
@@ -30,20 +30,19 @@ export default function Header({ searchText, setSearchText }: HeaderProps) {
       <div className="flex items-center justify-between border-b border-gray px-4 py-5 lg:px-24">
         <div className="flex items-center gap-1 lg:gap-15">
           <HeaderLogoIcon />
-          <Link to={ROUTES.LIST} className="hidden lg:flex cursor-pointer text-darkSlate font-family-inter font-semibold text-sm">
+          <Link
+            to={ROUTES.LIST}
+            className="hidden lg:flex cursor-pointer text-darkSlate font-family-inter font-semibold text-sm"
+          >
             Quizzes
           </Link>
         </div>
 
         <div className="flex items-center gap-3 relative">
           <div className="flex items-center gap-2">
-            <SearchIcon />
-            <input
-              type="text"
-              placeholder="Search"
-              className="w-20"
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
+            <SearchInput
+              searchText={searchText}
+              setSearchText={setSearchText}
             />
           </div>
           <div className="flex lg:hidden">
@@ -57,18 +56,18 @@ export default function Header({ searchText, setSearchText }: HeaderProps) {
           {!loggedIn ? (
             <div className="hidden lg:flex items-center gap-2.5">
               <Link to={ROUTES.SIGNUP}>
-              <Button
-                type="button"
-                text="Sign up"
-                className="bg-black text-white py-3 px-7 rounded-sm font-family-raleway font-bold"
-              />
+                <Button
+                  type="button"
+                  text="Sign up"
+                  className="bg-black text-white py-3 px-7 rounded-sm font-family-raleway font-bold"
+                />
               </Link>
               <Link to={ROUTES.LOGIN}>
-              <Button
-                type="button"
-                text="Log in"
-                className="text-purple font-family-raleway font-bold px-7"
-              />
+                <Button
+                  type="button"
+                  text="Log in"
+                  className="text-purple font-family-raleway font-bold px-7"
+                />
               </Link>
             </div>
           ) : (
