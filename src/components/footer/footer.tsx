@@ -9,9 +9,9 @@ export default function Footer() {
   return (
     <>
     <footer className="px-10 border-t  border-gray300 lg:flex lg:gap-28 lg:px-24">
-      <div className="w-full lg:w-auto lg:border-0 border-b border-gray300 pb-6 pt-6 lg:py-12 ">
+      <Link to={ROUTES.HOME}  className="w-full lg:w-auto lg:border-0 border-b border-gray300 pb-6 pt-6 lg:py-12 ">
       <HeaderLogoIcon />
-      </div>
+      </Link>
       <div className="flex flex-col fle-col pt-6 lg:pt-12 gap-4">
         <p className="text-gray900 font-family-inter font-semibold  text-sm">Content</p>
         <Link to={ROUTES.LIST} className="text-gray500 font-family-inter font-semibold text-xs">Quizzes</Link>

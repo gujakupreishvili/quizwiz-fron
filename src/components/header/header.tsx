@@ -29,7 +29,9 @@ export default function Header({ searchText, setSearchText }: HeaderProps) {
 
       <div className="flex items-center justify-between border-b border-gray px-4 py-5 lg:px-24">
         <div className="flex items-center gap-1 lg:gap-15">
-          <HeaderLogoIcon />
+          <Link to={ROUTES.HOME}>
+            <HeaderLogoIcon />
+          </Link>
           <Link
             to={ROUTES.LIST}
             className="hidden lg:flex cursor-pointer text-darkSlate font-family-inter font-semibold text-sm"
