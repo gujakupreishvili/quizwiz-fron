@@ -6,7 +6,7 @@ export default function LogOut({ handleLgoutToogle }: logOutType) {
   const { user, handleLogout } = useAllLogOutLogic(handleLgoutToogle);
 
   return (
-    <div className="absolute border border-gray300 rounded-lg bg-white -bottom-35 px-4 py-8 z-10 -left-70 top-6 w-75  ">
+    <div className="absolute border border-gray300 rounded-lg bg-white -bottom-35 px-4 py-8 z-50 -left-70 top-6 w-75  ">
       {!user ? (
         <p>You are not logged in</p>
       ) : (

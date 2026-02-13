@@ -9,13 +9,14 @@ import {
   Filter,
   MoreAboutQuiz,
   StartQuiz,
+  Guest,
 } from "@/pages";
 import ErrorPage from "@/pages/errorPage/errorPage";
 import LandingPage from "@/pages/landingPage/landingPage";
 
 export const Route = [
-  { path: ROUTES.SIGNUP, element: <SignUp /> },
-  { path: ROUTES.LOGIN, element: <Login /> },
+  { path: ROUTES.SIGNUP, element: <Guest><SignUp /></Guest> },
+  { path: ROUTES.LOGIN, element: <Guest><Login /></Guest>  },
   { path: ROUTES.FORGOTPASSWORD, element: <Forgotpassword /> },
   { path: ROUTES.RESETPASSWORD, element: <ResetPassword /> },
   { path: ROUTES.FILTER, element: <Filter /> },

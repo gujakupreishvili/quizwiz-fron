@@ -16,3 +16,4 @@ export * from "./filterInput";
 export * from "./similarQuiz";
 export * from "./logOut"
 export * from "./customCheckbox"
+export * from "./searchInput"

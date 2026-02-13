@@ -30,7 +30,7 @@ export default function Footer() {
         <h3 className="text-gray900 font-family-inter font-semibold  text-sm">Social media</h3>
        {data?.data.map((res: footerType) => res.social_media.map((social)=>(
         <>
-        <a href={social.link} className="text-gray500 font-family-inter font-semibold text-xs">{social.platform}</a>
+        <a href={social.link} target="_blank"  className="text-gray500 font-family-inter font-semibold text-xs">{social.platform}</a>
         </>
        )))}
       </div>

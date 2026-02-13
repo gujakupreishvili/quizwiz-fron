@@ -1,10 +1,10 @@
 import {
   HamburgerIcon,
-  SearchIcon,
   HeaderLogoIcon,
   Button,
   UserIcon,
   LogOut,
+  SearchInput,
 } from "@/components";
 import { HeaderHamburgerModal } from "@/modals";
 import { useHeaderLogic } from "./useheaderLogic";
@@ -33,8 +33,11 @@ export default function Header({ searchText, setSearchText }: HeaderProps) {
             <HeaderLogoIcon />
           </Link>
           <Link
+           
             to={ROUTES.LIST}
+           
             className="hidden lg:flex cursor-pointer text-darkSlate font-family-inter font-semibold text-sm"
+          
           >
             Quizzes
           </Link>
@@ -42,13 +45,9 @@ export default function Header({ searchText, setSearchText }: HeaderProps) {
 
         <div className="flex items-center gap-3 relative">
           <div className="flex items-center gap-2">
-            <SearchIcon />
-            <input
-              type="text"
-              placeholder="Search"
-              className="w-20"
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
+            <SearchInput
+              searchText={searchText}
+              setSearchText={setSearchText}
             />
           </div>
           <div className="flex lg:hidden">
