@@ -33,11 +33,8 @@ export default function Header({ searchText, setSearchText }: HeaderProps) {
             <HeaderLogoIcon />
           </Link>
           <Link
-           
             to={ROUTES.LIST}
-           
             className="hidden lg:flex cursor-pointer text-darkSlate font-family-inter font-semibold text-sm"
-          
           >
             Quizzes
           </Link>
