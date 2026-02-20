@@ -9,8 +9,9 @@ import {
   WhiteSettingIcon,
 } from "@/components";
 import { useFilterModalManager } from "./useFilterModalManager";
+import type { filterModalProps } from "./filterModalType";
 
-export default function FilterModal() {
+export default function FilterModal({ onClose }: filterModalProps) {
   const {
     filters,
     toggleFilter,
@@ -33,20 +34,27 @@ export default function FilterModal() {
         />
         <FilterInput value={searchText} onChange={setSearchText} />
         {hasChanges && (
-          <FilterButton onApply={applyFilters} onClear={clearAll}   hasChanges={hasChanges}  />
+          <FilterButton
+            onApply={() => {
+              applyFilters();
+              onClose();
+            }}
+            onClear={clearAll}
+            hasChanges={hasChanges}
+          />
         )}
       </div>
       <div className="flex  w-full gap-3">
         <div className="w-[65%] border border-gray300 rounded-lg">
-          {isLoggedIn && 
-          <FilterToggle
-            filters={{
-              my_quizzes: filters.my_quizzes as boolean,
-              not_completed: filters.not_completed as boolean,
-            }}
-            toggleBooleanFilter={toggleFilter}
-          />
-          }
+          {isLoggedIn && (
+            <FilterToggle
+              filters={{
+                my_quizzes: filters.my_quizzes as boolean,
+                not_completed: filters.not_completed as boolean,
+              }}
+              toggleBooleanFilter={toggleFilter}
+            />
+          )}
           <FilterLevels
             selectedLevels={filters.levels as number[]}
             onToggle={(id) => toggleFilter("levels", id)}
