@@ -35,6 +35,7 @@ export const useAllQuiz = () => {
         ? meta.current_page + 1
         : undefined;
     },
+    placeholderData: (previousData) => previousData,
   });
 
   const quizzes = useMemo(() => {

@@ -48,7 +48,7 @@ export default function Categories() {
       </div>
       <Filter click={handleClick} />
 
-      {isModalOpen && <FilterModal />}
+      {isModalOpen && <FilterModal onClose={handleClick} />}
     </div>
   );
 }
