@@ -22,6 +22,7 @@ export const useResetPassword = () => {
     handleSubmit,
     formState: { errors },
     reset,
+    setError, 
   } = useForm<TSresetPasswordSchema>({
     resolver: zodResolver(resetPasswordSchema),
   });
@@ -34,7 +35,9 @@ export const useResetPassword = () => {
       navigate(ROUTES.LOGIN);
     },
     onError: (error: AxiosError<ErrorType>) => {
-      toast.error(error.response?.data.message || "Failed to reset password");
+      const message = error.response?.data.message || "Something went wrong";
+      toast.error(message);
+      setError("root", { message });
     },
   });
 
