@@ -60,6 +60,7 @@ export const useFilter = () => {
       categories: [],
       levels: [],
     });
+    navigate(ROUTES.LIST);
   };
 
   const applyFilters = () => {
