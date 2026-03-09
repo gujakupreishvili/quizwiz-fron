@@ -14,6 +14,11 @@ export default function StartQuiz() {
         timeFormatted={quiz.formatTime}
         totalQuestions={quiz.totalQuestions}
         selectedAnswers={quiz.selectedAnswers}
+        category={quiz.data?.data?.categories?.[0] || ""}
+        questionCount={quiz.data?.data?.questions?.length || 0}
+        totalPoints={quiz.data?.data?.questions?.reduce((sum: number, q: any) => sum + q.max_points, 0) || 0}
+        plays={quiz.data?.data?.plays_count || 0}
+        duration={quiz.data?.data?.duration || 0}
       />
       <Title />
       <div className="flex items-center w-full justify-between px-2">
