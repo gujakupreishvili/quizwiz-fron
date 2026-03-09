@@ -27,7 +27,7 @@ export default function Header({ searchText, setSearchText }: HeaderProps) {
         <HeaderHamburgerModal setCheckHamburger={setCheckHamburger} />
       )}
 
-      <div className="flex items-center justify-between border-b border-gray px-4 py-5 lg:px-24">
+      <div className="flex items-center justify-between border-b border-gray px-4 h-18 lg:px-24">
         <div className="flex items-center gap-1 lg:gap-15">
           <Link to={ROUTES.HOME}>
             <HeaderLogoIcon />
