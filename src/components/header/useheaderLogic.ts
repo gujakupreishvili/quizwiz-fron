@@ -15,6 +15,24 @@ export const useHeaderLogic = () => {
     setLogoutOpen(false);
   };
 
+
+
+
+
+
+
+
+  const [mobileSearchFocused, setMobileSearchFocused] = useState(false);
+
+  const handleFocus = () => {
+    if (window.innerWidth < 1024) setMobileSearchFocused(true);
+  };
+
+  const handleBlur = () => {
+    if (window.innerWidth < 1024) {
+      setTimeout(() => setMobileSearchFocused(false), 200);
+    }
+  };
   return {
     checkHamburger,
     setCheckHamburger,
@@ -22,5 +40,8 @@ export const useHeaderLogic = () => {
     logoutOpen,
     handleLogoutToggle,
     closeLogout,
+    mobileSearchFocused,
+    handleFocus,
+    handleBlur
   };
 };
