@@ -13,6 +13,7 @@
   --color-gray500: #667085;
   --color-gray400: #fafafa;
   --color-gray300: #d0d5dd;
+  --color-gray100: #f9fafb;
   --color-gray200: #eaecf0;
   --color-gray100: #e3e8ef;
   --color-gray50: #fdfdfd;
@@ -26,21 +27,20 @@
   --color-pink100: #fce7f1;
   --color-yellow100: #fef6e7;
   --color-purple50: #f4ebff;
-  --color-purple100: #F5F6FF;
+  --color-purple100: #f5f6ff;
   --color-red50: #fce7f6;
   --color-signUpbgColor: #eafafe80;
   --color-pink: #e72a8b;
-  --color-green: #12B76A;
+  --color-green: #12b76a;
   --color-green500: #039855;
-  --color-green600: #027A48;
-  --color-green100: #F6FEF9;
+  --color-green600: #027a48;
+  --color-green100: #f6fef9;
   --color-orange: #ff5613;
   --color-blue500: #4b69fd;
-  --color-veryDark: #101828B2;
-  --color-black700:#344054;
-  --color-red400:#E64646;
-  --color-blue50:rgba(75, 105, 253, 0.01);
-
+  --color-veryDark: #101828b2;
+  --color-black700: #344054;
+  --color-red400: #e64646;
+  --color-blue50: rgba(75, 105, 253, 0.01);
 
   /* rounded */
   --rounded-10: 0.625rem;

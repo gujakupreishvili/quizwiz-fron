@@ -20,7 +20,7 @@ export default function LogOut({ handleLgoutToogle }: logOutType) {
               <p className="font-semibold">{user.name}</p>
               <p className="text-sm text-gray500">{user.email}</p>
             </div>
-            <button onClick={handleLogout}>
+            <button onClick={handleLogout} className="hover:bg-gray300/50 rounded-4xl duration-200 cursor-pointer">
               <LogOutIcon />
             </button>
           </div>

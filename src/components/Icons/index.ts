@@ -57,3 +57,5 @@ export { default as CheckboIcon } from "./checkboxIcon";
 export { default as NotFoundIcon } from "./notFoundIcon";
 export { default as BackIcon } from "./backIcon";
 export { default as InternalErrorIcon } from "./internalErrorIcon";
+
+export {default as ArrowRightIcon} from "./arrowRightIcon"
