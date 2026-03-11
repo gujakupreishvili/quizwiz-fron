@@ -22,7 +22,7 @@ export default function ErrorPage({
 
       <Icon className=" w-80.5 h-62 lg:w-107.75 lg:h-86.5" />
 
-      <Link to={ROUTES.LIST} className="flex items-center gap-4 pt-8">
+      <Link to={ROUTES.HOME} className="flex items-center gap-4 pt-8">
         <BackIcon />
         <p className="text-lg font-family-inter font-normal text-purple">
           Go Home
