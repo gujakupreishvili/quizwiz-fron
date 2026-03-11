@@ -23,6 +23,7 @@ export default function Header({ searchText, setSearchText }: HeaderProps) {
     mobileSearchFocused,
     handleFocus,
     handleBlur,
+    isListPage,
   } = useHeaderLogic();
 
   return (
@@ -46,8 +47,11 @@ export default function Header({ searchText, setSearchText }: HeaderProps) {
           </Link>
           <Link
             to={ROUTES.LIST}
-            className="hidden lg:flex cursor-pointer text-darkSlate font-family-inter font-semibold text-sm"
+            className="hidden lg:flex items-center cursor-pointer text-darkSlate font-family-inter font-semibold text-sm"
           >
+            {isListPage && (
+              <div className="w-2 h-2 rounded-sm bg-blue500 mr-2.5"></div>
+            )}
             Quizzes
           </Link>
         </div>
