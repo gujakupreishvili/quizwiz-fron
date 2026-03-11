@@ -1,5 +1,6 @@
 import { Button, EyeIcon, Input } from "@/components";
 import { useResetPassword } from "@/hook";
+import type { FieldError } from "react-hook-form";
 
 export default function ResetPasswordForm() {
   const { handleSubmit, onSubmit, errors, register } = useResetPassword();
@@ -14,7 +15,7 @@ export default function ResetPasswordForm() {
         placeholder="must be 3 characters"
         type="password"
         rightIcon={EyeIcon}
-        error={errors.password}
+        error={errors.password ?? (errors.root as FieldError)}
       />
       <Input
         register={register("confirmPassword")}
@@ -22,9 +23,9 @@ export default function ResetPasswordForm() {
         placeholder="repaet password"
         type="password"
         rightIcon={EyeIcon}
-        error={errors.confirmPassword}
+        error={errors.confirmPassword ?? (errors.root as FieldError)}
       />
-       <Button
+      <Button
         type="submit"
         text="Reset password"
         className="w-full bg-black text-white text-lg font-family-inter font-semibold py-3.5 rounded-[0.625rem]"
