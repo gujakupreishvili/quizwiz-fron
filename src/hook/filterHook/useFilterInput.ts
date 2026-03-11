@@ -1,10 +1,7 @@
-import { ROUTES } from "@/config";
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import {  useState } from "react";
 
 export const useFilterInput = () => {
   const [searchText, setSearchText] = useState("");
-  const navigate = useNavigate();
 
   const clearSearch = () => {
     setSearchText("");
@@ -18,11 +15,6 @@ export const useFilterInput = () => {
     );
   };
 
-  useEffect(() => {
-    if (window.innerWidth >= 1024) {
-      navigate(ROUTES.NOTFOUND);
-    }
-  }, []);
   return {
     searchText,
     setSearchText,

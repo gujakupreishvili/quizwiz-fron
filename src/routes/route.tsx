@@ -14,12 +14,19 @@ import {
 import ErrorPage from "@/pages/errorPage/errorPage";
 import LandingPage from "@/pages/landingPage/landingPage";
 
+const FilterRoute = () => {
+  if (window.innerWidth >= 1024) {
+    return <ErrorPage title="Oops!" errorCode="404" icon={NotFoundIcon} />;
+  }
+  return <Filter />;
+};
+
 export const Route = [
   { path: ROUTES.SIGNUP, element: <Guest><SignUp /></Guest> },
   { path: ROUTES.LOGIN, element: <Guest><Login /></Guest>  },
   { path: ROUTES.FORGOTPASSWORD, element: <Forgotpassword /> },
   { path: ROUTES.RESETPASSWORD, element: <ResetPassword /> },
-  { path: ROUTES.FILTER, element: <Filter /> },
+  { path: ROUTES.FILTER, element: <FilterRoute /> },
   { path: ROUTES.START, element: <StartQuiz /> },
 
   {

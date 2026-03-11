@@ -16,6 +16,7 @@ export const useHeaderLogic = () => {
   const location = useLocation();
 
   const isListPage = location.pathname === ROUTES.LIST;
+  const isHomePage = location.pathname === ROUTES.HOME;
 
 
   const handleLogoutToggle = () => {
@@ -55,6 +56,8 @@ export const useHeaderLogic = () => {
     mobileSearchFocused,
     handleFocus,
     handleBlur,
-    isListPage
+    isListPage,
+    isHomePage,
+    location
   };
 };

@@ -24,6 +24,8 @@ export default function Header({ searchText, setSearchText }: HeaderProps) {
     handleFocus,
     handleBlur,
     isListPage,
+    isHomePage,
+    location,
   } = useHeaderLogic();
 
   return (
@@ -60,18 +62,20 @@ export default function Header({ searchText, setSearchText }: HeaderProps) {
             mobileSearchFocused ? "w-full" : ""
           }`}
         >
-          <div
-            className={`flex items-center ${
-              mobileSearchFocused ? "w-full" : ""
-            }`}
-          >
-            <SearchInput
-              searchText={searchText}
-              setSearchText={setSearchText}
-              onFocus={handleFocus}
-              onBlur={handleBlur}
-            />
-          </div>
+          {!isHomePage && (
+            <div
+              className={`flex items-center ${
+                mobileSearchFocused ? "w-full" : ""
+              }`}
+            >
+              <SearchInput
+                searchText={searchText}
+                setSearchText={setSearchText}
+                onFocus={handleFocus}
+                onBlur={handleBlur}
+              />
+            </div>
+          )}
 
           <div
             className={`lg:hidden ${mobileSearchFocused ? "hidden" : "flex"}`}
@@ -85,15 +89,15 @@ export default function Header({ searchText, setSearchText }: HeaderProps) {
 
           {!loggedIn ? (
             <div className="hidden lg:flex items-center gap-2.5">
-              <Link to={ROUTES.SIGNUP}>
+              <Link to={ROUTES.SIGNUP} state={{ from: location }}>
                 <Button
                   type="button"
                   text="Sign up"
-                  className="bg-black text-white py-3 px-7 rounded-sm font-family-raleway font-bold hover:text-black hover:bg-white hover:border hover:border-black duration-300 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[4px_4px_0px_black] hover:rounded-lg active:translate-x-0 active:translate-y-0"
+                  className="bg-black text-white py-3 px-7 rounded-sm font-family-raleway font-bold border border-transparent hover:text-black hover:bg-white hover:border-black duration-300 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[4px_4px_0px_black] hover:rounded-lg active:translate-x-0 active:translate-y-0"
                 />
               </Link>
               <div className="flex items-center group">
-                <Link to={ROUTES.LOGIN}>
+                <Link to={ROUTES.LOGIN} state={{ from: location }}>
                   <Button
                     type="button"
                     text="Log in"

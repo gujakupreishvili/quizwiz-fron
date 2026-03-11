@@ -7,7 +7,7 @@ export default function Filter({ click }: FilterType) {
   return (
     <div>
       <div
-        className={`flex items-center mt-5 lg:mt-3  justify-center gap-2 border ${
+        className={`flex items-center mt-5 lg:mt-3  justify-center gap-2 border cursor-pointer ${
           count > 0 ? "border-black" : "border-gray300 "
         } w-21 rounded-[0.625rem] h-10 relative`}
         onClick={click}
