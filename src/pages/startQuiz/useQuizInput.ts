@@ -60,12 +60,15 @@ export const useQuizInput = () => {
   ) => {
     const prev = selectedAnswers[questionId] || [];
     let updated: number[];
-
-    if (prev.includes(answerId)) updated = prev.filter((id) => id !== answerId);
-    else updated = [...prev, answerId];
-
-    if (updated.length > maxPoints) return;
-
+  
+    if (prev.includes(answerId)) {
+      updated = prev.filter((id) => id !== answerId);
+    } else if (prev.length >= maxPoints) {
+      updated = [...prev.slice(1), answerId];
+    } else {
+      updated = [...prev, answerId];
+    }
+  
     setSelectedAnswers((prevState) => ({
       ...prevState,
       [questionId]: updated,
