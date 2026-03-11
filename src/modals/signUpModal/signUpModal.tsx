@@ -4,14 +4,14 @@ import { useNavigateModal } from "@/hook";
 import { Link } from "react-router-dom";
 
 export default function SignUpModal() {
-  const { handleContentClick, handleOverlayClick } = useNavigateModal();
+  const { handleContentClick, handleOverlayClick, visible } = useNavigateModal();
   return (
     <div
       className="lg:hidden absolute h-screen bg-black/8 backdrop-blur-xs w-full flex flex-col justify-end z-20"
       onClick={handleOverlayClick}
     >
       <div
-        className="bg-white  h-[80vh]  rounded-tr-3xl rounded-tl-3xl flex flex-col items-center w-full px-6"
+        className={`bg-white  h-[80vh]  rounded-tr-3xl rounded-tl-3xl flex flex-col items-center w-full px-6 transition-transform duration-300 ${visible ? "translate-y-0" : "translate-y-full"} `}
         onClick={handleContentClick}
       >
         <div
