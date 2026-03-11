@@ -9,19 +9,20 @@ import {
 } from "@/components";
 import SimilarQuiz from "@/components/similarQuiz/similarQuiz";
 import { Link } from "react-router-dom";
-import { ROUTES } from "@/config";
 
 export default function MoreAboutQuiz() {
-  const { data } = useAbout();
-
+  const { data, navigate } = useAbout();
   return (
     <>
-      <Link to={ROUTES.LIST} className="px-24 hidden lg:flex gap-2 items-center py-6">
+      <div
+        onClick={() => navigate(-1)}
+        className="px-24 hidden lg:flex gap-2 items-center py-6 cursor-pointer"
+      >
         <ArrowIconLeft />
         <p className="text-sm text-gray500 font-family-inter font-medium ">
           back
         </p>
-      </Link>
+      </div>
       <div className="flex flex-col lg:flex-row lg:px-24 ">
         <div className="flex flex-col px-4 lg:flex-row w-full lg:w-[80%] lg:gap-4 ">
           <div className="w-full">
