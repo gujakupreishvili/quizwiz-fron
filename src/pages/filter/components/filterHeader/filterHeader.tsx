@@ -1,9 +1,8 @@
 import { CancleIcon } from "@/components";
 import { filterHeaderNavigation } from "./filterHeaderNavigation";
 
-
-export default function FilterHeader({ clearAll }: { clearAll: VoidFunction}) {
-  const { closeFilter } = filterHeaderNavigation();
+export default function FilterHeader({ clearAll }: { clearAll: VoidFunction }) {
+  const { navigate } = filterHeaderNavigation();
   return (
     <header className="flex w-full justify-between items-center border-b border-gray300 px-5 py-7 bg-gray400">
       <h3
@@ -17,7 +16,7 @@ export default function FilterHeader({ clearAll }: { clearAll: VoidFunction}) {
         FILTERS
       </h2>
 
-      <button onClick={closeFilter}>
+      <button onClick={() => navigate(-1)}>
         <CancleIcon />
       </button>
     </header>
