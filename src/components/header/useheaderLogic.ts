@@ -11,6 +11,7 @@ export const useHeaderLogic = () => {
 
   const loggedIn = useAuth();
 
+
   const handleLogoutToggle = () => {
     setLogoutOpen((prev) => !prev);
   };
@@ -33,5 +34,6 @@ export const useHeaderLogic = () => {
     logoutOpen,
     handleLogoutToggle,
     closeLogout,
+
   };
 };
