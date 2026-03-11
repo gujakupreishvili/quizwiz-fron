@@ -1,10 +1,11 @@
 import { Button, CustomCheckbox, EyeIcon, Input } from "@/components";
 import { ROUTES } from "@/config";
 import { useLogin } from "@/hook";
+import type { FieldError } from "react-hook-form";
 import { Link } from "react-router-dom";
 
 export default function LoginForm() {
-  const { onSubmit, handleSubmit, register, errors, rememberMe, setRememberMe } = useLogin();
+  const { onSubmit, handleSubmit, register, errors, rememberMe, setRememberMe,} = useLogin();
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
@@ -15,7 +16,7 @@ export default function LoginForm() {
         label="Email"
         placeholder="Example@gmail.com"
         type="email"
-        error={errors.email}
+        error={errors.email ?? (errors.root as FieldError)}  
       />
       <Input
         register={register("password")}
@@ -23,7 +24,7 @@ export default function LoginForm() {
         placeholder="must be 3 characters"
         type="password"
         rightIcon={EyeIcon}
-        error={errors.password}
+        error={errors.password ?? (errors.root as FieldError)}
       />
       <div className="flex justify-between w-full">
         <div>
