@@ -61,7 +61,7 @@ export default function FinishedQuiz({result, closeModal }: FinishedQuizProps) {
             {result.data?.score ?? ""} 
           </p>
         </div>
-        <Link to={ROUTES.LIST} className="w-full">
+        <Link to={ROUTES.HOME} className="w-full">
         <Button  onClick={closeModal} type="button" className="bg-purple w-full text-white font-family-inter font-semibold rounded-lg h-11 mb-6 " text="Back to home"/>
         </Link>
       </div>
