@@ -34,18 +34,28 @@ export default function MoreAboutQuiz() {
           <div className="flex flex-col lg:flex-row lg:px-24 ">
             <div className="flex flex-col px-4 lg:flex-row w-full lg:w-[80%] lg:gap-4 ">
               <div className="w-full">
-                <div className="flex pb-4 pt-6 text-sm font-family-inter font-semibold text-purple lg:hidden ">
-                  {data?.data?.categories.map((category: string) => (
-                    <p key={category}>{category}</p>
-                  ))}
+                <div className="flex items-center gap-2 pb-4 pt-6 text-sm font-family-inter font-semibold text-purple lg:hidden ">
+                {data?.data?.categories.map((category: string, index: number) => (
+                <div key={category} className="flex items-center gap-2">
+                  {index > 0 && (
+                    <span className="w-1 h-1 rounded-full bg-gray-300 inline-block" />
+                  )}
+                  <p>{category}</p>
+                </div>
+              ))}
                 </div>
                 <h1 className="text-4xl text-black font-family-raleway font-bold pb-4">
                   {data?.data?.title}
                 </h1>
-                <div className="hidden lg:flex text-sm font-family-inter font-semibold text-purple pb-6">
-                  {data?.data?.categories.map((category: string) => (
-                    <p key={category}>{category}</p>
-                  ))}
+                <div className="hidden lg:flex text-sm font-family-inter font-semibold text-purple pb-6 gap-2">
+                {data?.data?.categories.map((category: string, index: number) => (
+                <div key={category} className="flex items-center gap-2">
+                  {index > 0 && (
+                    <span className="w-1 h-1 rounded-full bg-gray-300 inline-block" />
+                  )}
+                  <p>{category}</p>
+                </div>
+              ))}
                 </div>
                 {data?.data?.description}
                 <img
