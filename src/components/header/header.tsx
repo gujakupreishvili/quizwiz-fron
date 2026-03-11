@@ -5,6 +5,7 @@ import {
   UserIcon,
   LogOut,
   SearchInput,
+  ArrowRightIcon,
 } from "@/components";
 import { HeaderHamburgerModal } from "@/modals";
 import { useHeaderLogic } from "./useheaderLogic";
@@ -65,16 +66,21 @@ export default function Header({ searchText, setSearchText }: HeaderProps) {
                 <Button
                   type="button"
                   text="Sign up"
-                  className="bg-black text-white py-3 px-7 rounded-sm font-family-raleway font-bold"
+                  className="bg-black text-white py-3 px-7 rounded-sm font-family-raleway font-bold hover:text-black hover:bg-white hover:border hover:border-black duration-300 hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[4px_4px_0px_black] hover:rounded-lg active:translate-x-[0px] active:translate-y-[0px]"
                 />
               </Link>
+              <div className="flex items-center group">
               <Link to={ROUTES.LOGIN}>
                 <Button
                   type="button"
                   text="Log in"
-                  className="text-purple font-family-raleway font-bold px-7"
+                  className="text-purple font-family-raleway font-bold pl-7 pr-2 "
                 />
               </Link>
+              <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <ArrowRightIcon />
+              </div>
+              </div>
             </div>
           ) : (
             <div className="relative hidden lg:flex w-full">
