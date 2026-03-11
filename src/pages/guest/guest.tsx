@@ -7,9 +7,9 @@ import type { guestProps } from "./guesType";
 
 const Guest = ({ children }: guestProps) => {
   const isLoggedIn = useAuth();
-
   if (isLoggedIn) {
-    return <Navigate to={ROUTES.NOTFOUND} replace />;
+
+    return <Navigate to={ROUTES.LIST} replace />;
   }
 
   return <>{children}</>;
