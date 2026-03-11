@@ -1,26 +1,32 @@
-import { ROUTES } from "@/config";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useRedirectFrom } from "./useRedirectFrom";
 
 export const useNavigateModal = () => {
   const navigate = useNavigate();
+  const from = useRedirectFrom();
   const [visible, setVisible] = useState(false);
 
   const handleOverlayClick = () => {
-    navigate(ROUTES.LIST);
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate(from);
+    }
   };
 
   const handleContentClick = (e: React.MouseEvent) => {
-    e.stopPropagation(); 
+    e.stopPropagation();
   };
 
-
   useEffect(() => {
-    requestAnimationFrame(() => setVisible(true));
+    const raf = requestAnimationFrame(() => setVisible(true));
+    return () => cancelAnimationFrame(raf);
   }, []);
-  return{
+
+  return {
     handleContentClick,
     handleOverlayClick,
-    visible
-  }
-}
+    visible,
+  };
+};
