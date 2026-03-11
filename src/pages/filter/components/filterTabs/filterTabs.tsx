@@ -12,14 +12,14 @@ export default function FilterTabs({
         <button
           type="button"
           onClick={onFilter}
-          className={`h-12 flex justify-center items-center ${
+          className={`h-12 flex justify-center items-center transition-all duration-300 ${
             isFilter
               ? "w-[56%] bg-white rounded-3xl border border-gray300"
-              : "w-[45%]"
+              : "w-[45%] border border-transparent rounded-3xl"
           }`}
         >
           <p
-            className={`text-sm font-family-inter font-semibold ${
+            className={`text-sm font-family-inter font-semibold transition-colors duration-300 ${
               isFilter ? "text-purple" : "text-gray500"
             }`}
           >
@@ -29,14 +29,14 @@ export default function FilterTabs({
         <button
           type="button"
           onClick={onSort}
-          className={`h-12 flex justify-center items-center ${
+          className={`h-12 flex justify-center items-center transition-all duration-300 ${
             isSort
               ? "w-[56%] bg-white rounded-3xl border border-gray300"
-              : "w-[45%]"
+              : "w-[45%] border border-transparent rounded-3xl"
           }`}
         >
           <p
-            className={`text-sm font-family-inter font-semibold ${
+            className={`text-sm font-family-inter font-semibold transition-colors duration-300 ${
               isSort ? "text-purple" : "text-gray500"
             }`}
           >
