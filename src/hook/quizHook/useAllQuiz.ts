@@ -43,9 +43,15 @@ export const useAllQuiz = () => {
     return data.pages.flatMap((page) => page.data);
   }, [data]);
 
+  const totalQuizzes = useMemo(() => {
+    if (!data?.pages || data.pages.length === 0) return 0;
+    return data.pages[0].meta?.total || 0;
+  }, [data]);
+
   return {
     quizzes,
     isLoading,
+    totalQuizzes,
     isError,
     error,
     fetchNextPage,

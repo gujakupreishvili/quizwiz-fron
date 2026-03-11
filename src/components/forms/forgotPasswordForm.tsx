@@ -1,5 +1,6 @@
 import { Button, Input } from "@/components";
 import { useForgotPassword } from "@/hook";
+import type { FieldError } from "react-hook-form";
 
 export default function ForgotPasswordForm() {
   const { handleSubmit, onSubmit, register, errors } = useForgotPassword();
@@ -13,7 +14,7 @@ export default function ForgotPasswordForm() {
         label="Email address"
         placeholder="enter your email address"
         type="email"
-        error={errors.email}
+        error={errors.email ?? (errors.root as FieldError)}
       />
       <Button
         type="submit"

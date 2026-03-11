@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import { ArrowIconLeft, SignUpImg } from "@/components";
-
 import SignUpForm from "@/components/forms/signUpForm";
 import SignUpModal from "@/modals/signUpModal/signUpModal";
-import { ROUTES } from "@/config";
+import { useRedirectFrom } from "@/hook/useRedirectFrom";
 
 export default function SignUp() {
+  const from = useRedirectFrom();
   return (
     <>
     <div className=" hidden lg:flex items-start  h-screen">
@@ -13,7 +13,7 @@ export default function SignUp() {
         <SignUpImg />
       </div>
       <div className="w-1/2 flex flex-col ml-13.25">
-        <Link to={ROUTES.LIST} className="flex items-center gap-2 mt-11 mb-8">
+        <Link to={from} className="flex items-center gap-2 mt-11 mb-8">
           <ArrowIconLeft />
           <p className="text-sm text-gray500 font-family-inter font-medium">
             Back
