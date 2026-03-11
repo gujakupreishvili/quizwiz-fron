@@ -14,6 +14,7 @@ export const useForgotPassword = () => {
     handleSubmit,
     formState: { errors },
     reset,
+    setError
   } = useForm<TSforgotPasswordSchema>({
     resolver: zodResolver(forogotPasswordSchema),
   });
@@ -25,7 +26,9 @@ export const useForgotPassword = () => {
       toast.success("send link Success");
     },
     onError: (error: AxiosError<ErrorType>) => {
-      toast.error(error.response?.data.message || "Something went wrong");
+      const message = error.response?.data.message || "Something went wrong";
+      toast.error(message);
+      setError("root", { message });
     },
   });
 
