@@ -20,6 +20,7 @@ export const useLogin = () => {
     handleSubmit,
     formState: { errors },
     reset,
+    setError, 
   } = useForm<TSLoginSchema>({
     resolver: zodResolver(loginSchema),
   });
@@ -36,7 +37,9 @@ export const useLogin = () => {
       navigate(ROUTES.LIST);
     },
     onError: (error: AxiosError<ErrorType>) => {
-      toast.error(error.response?.data.message || "Something went wrong");
+      const message = error.response?.data.message || "Something went wrong";
+      toast.error(message);
+      setError("root", { message });
     },
   });
 
@@ -58,5 +61,6 @@ export const useLogin = () => {
     error: loginMutation.error,
     rememberMe,
     setRememberMe,
+    setError
   };
 };

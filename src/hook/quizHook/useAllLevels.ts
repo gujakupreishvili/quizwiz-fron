@@ -5,6 +5,7 @@ export const useAllLevels = () => {
   const { data, isLoading } = useQuery({
     queryKey: ["GetAllLevels"],
     queryFn: getAllLevelsRequest,
+    staleTime: Infinity, 
   });
   return {
     data,

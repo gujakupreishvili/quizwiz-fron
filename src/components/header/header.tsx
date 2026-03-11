@@ -20,6 +20,7 @@ export default function Header({ searchText, setSearchText }: HeaderProps) {
     logoutOpen,
     handleLogoutToggle,
     setCheckHamburger,
+    isListPage,
   } = useHeaderLogic();
 
   return (
@@ -28,15 +29,18 @@ export default function Header({ searchText, setSearchText }: HeaderProps) {
         <HeaderHamburgerModal setCheckHamburger={setCheckHamburger} />
       )}
 
-      <div className="flex items-center justify-between border-b border-gray px-4 py-5 lg:px-24">
+      <div className="flex items-center justify-between border-b border-gray px-4 h-18 lg:px-24">
         <div className="flex items-center gap-1 lg:gap-15">
           <Link to={ROUTES.HOME}>
             <HeaderLogoIcon />
           </Link>
           <Link
             to={ROUTES.LIST}
-            className="hidden lg:flex cursor-pointer text-darkSlate font-family-inter font-semibold text-sm"
+            className="hidden lg:flex items-center cursor-pointer text-darkSlate font-family-inter font-semibold text-sm"
           >
+            {isListPage && (
+              <div className="w-2 h-2 rounded-sm bg-blue500 mr-2.5"></div>
+            )}
             Quizzes
           </Link>
         </div>

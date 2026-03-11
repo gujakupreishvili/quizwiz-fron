@@ -6,6 +6,7 @@ export const useUserInfo = () => {
   const { data, isLoading } = useQuery({
     queryKey: [GET_USER_INFO_QUERY_KEY],
     queryFn: UserRequest,
+    staleTime: Infinity, 
   });
   return {
     data,
