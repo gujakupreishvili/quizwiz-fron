@@ -1,12 +1,12 @@
 import { moreAboutQuizRequest } from "@/services/moreAboutQuizRequest";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 export const useAbout = () => {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
-  const { data } = useQuery({
+
+  const { data, isLoading } = useQuery({
     queryKey: ["AboutQuiz", id],
     queryFn: () => moreAboutQuizRequest(Number(id)),
     enabled: !!id,
@@ -16,6 +16,6 @@ export const useAbout = () => {
   }, []);
   return {
     data,
-    navigate
+    isLoading
   };
 };
