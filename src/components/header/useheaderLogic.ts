@@ -1,15 +1,21 @@
+import { ROUTES } from "@/config";
 import { GET_USER_INFO_QUERY_KEY } from "@/config/queryKeys";
 import { useAuth } from "@/hook/authHook/useAuth";
 import { UserRequest } from "@/services/UserRequest";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 export const useHeaderLogic = () => {
   const [checkHamburger, setCheckHamburger] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
   const queryClient = useQueryClient();
+  
 
   const loggedIn = useAuth();
+  const location = useLocation();
+
+  const isListPage = location.pathname === ROUTES.LIST;
 
 
   const handleLogoutToggle = () => {
@@ -48,6 +54,7 @@ export const useHeaderLogic = () => {
     closeLogout,
     mobileSearchFocused,
     handleFocus,
-    handleBlur
+    handleBlur,
+    isListPage
   };
 };
