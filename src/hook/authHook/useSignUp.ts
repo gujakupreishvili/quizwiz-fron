@@ -15,6 +15,7 @@ export const useSignUp = () => {
     handleSubmit,
     formState: { errors },
     reset,
+    setError, 
   } = useForm<TSsignUpSchema>({
     resolver: zodResolver(signUpSchema),
   });
@@ -25,7 +26,9 @@ export const useSignUp = () => {
       toast.success("Please check your email, then log in.");
     },
     onError: (error: AxiosError<ErrorType>) => {
-      toast.error(error.response?.data.message || "Something went wrong");
+      const message = error.response?.data.message || "Something went wrong";
+      toast.error(message);
+      setError("root", { message });
     }
   })
 
@@ -38,6 +41,5 @@ export const useSignUp = () => {
     handleSubmit,
     errors,
     onSubmit,
-
   }
 }
