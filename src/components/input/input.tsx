@@ -27,7 +27,7 @@ export default function Input({
           {...register}
           className={`w-full border ${
             error ? "border-red300" : "border-gray300"
-          } rounded-[0.625rem] px-3 py-4 pr-10 ${className} focus:border-indigo focus:border-3 focus:outline-none placeholder:text-gray500 placeholder:font-family-inter placeholder:font-normal`}
+          } rounded-[0.625rem] px-3 py-4 pr-10 ${className}  focus:ring-3 focus:ring-indigo duration-200  focus:outline-none placeholder:text-gray500 placeholder:font-family-inter placeholder:font-normal`}
         />
 
         {rightIcon &&

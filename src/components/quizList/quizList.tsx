@@ -43,8 +43,8 @@ export default function QuizList() {
   return (
     <>
       <Categories />
-      <div className="flex flex-col justify-center items-center">
-        <div className="flex flex-wrap justify-center gap-6 mt-3 lg:mt-12">
+      <div className="flex flex-col justify-center items-center ">
+        <div className="flex flex-wrap justify-center gap-6 mt-3 lg:mt-12 xl:px-14">
           {isEmpty ? (
             <p className="text-gray500 font-family-inter font-bold h-[70vh] flex items-center justify-center">
               Quiz Can not found

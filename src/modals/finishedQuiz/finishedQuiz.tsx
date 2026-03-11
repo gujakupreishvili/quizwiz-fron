@@ -2,8 +2,10 @@ import { Button, SuccessIcon } from "@/components";
 import type { FinishedQuizProps,  } from "./finishedtype";
 import { Link } from "react-router-dom";
 import { ROUTES } from "@/config";
+import { useFinishedQuiz } from "./useFinishdeQuiz";
 
 export default function FinishedQuiz({result, closeModal }: FinishedQuizProps) {
+  const {formatTime} = useFinishedQuiz()
 
   return (
     <div className="fixed h-full bg-veryDark backdrop-blur-xs w-full z-50 top-0 bottom-0 flex  items-center justify-center">
@@ -40,7 +42,7 @@ export default function FinishedQuiz({result, closeModal }: FinishedQuizProps) {
             Time
           </p>
           <p className="text-sm font-family-inter font-medium text-black pb-3">
-            {result.data?.time_taken ?? ""} seconds
+          {formatTime(result.data?.time_taken ?? 0)}
           </p>
         </div>
         <div className="border-b border-gray300 w-full pt-3">
@@ -59,7 +61,7 @@ export default function FinishedQuiz({result, closeModal }: FinishedQuizProps) {
             {result.data?.score ?? ""} 
           </p>
         </div>
-        <Link to={ROUTES.LIST} className="w-full">
+        <Link to={ROUTES.HOME} className="w-full">
         <Button  onClick={closeModal} type="button" className="bg-purple w-full text-white font-family-inter font-semibold rounded-lg h-11 mb-6 " text="Back to home"/>
         </Link>
       </div>

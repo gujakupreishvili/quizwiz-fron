@@ -172,3 +172,12 @@
 .Toastify__toast * {
   color: #FFFFFF !important;
 }
+
+@media (max-width: 768px) {
+  .Toastify__toast-container {
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    top: 30px !important;
+    width: 343px !important;
+  }
+}

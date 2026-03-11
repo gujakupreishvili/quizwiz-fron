@@ -32,8 +32,8 @@ export default function FilterCategories({
               key={category.id}
               onClick={() => onToggle(category.id)}
               className={`px-4 py-2 rounded-2xl text-sm ${
-                isActive ? "bg-black text-white" : "text-gray700"
-              }`}
+                isActive ? "bg-black text-white" : "text-gray700 hover:bg-darkSlate/10 cursor-pointer duration-300"
+              } cursor-pointer`}
             >
               {category.name}
             </button>
