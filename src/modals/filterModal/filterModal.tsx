@@ -22,6 +22,7 @@ export default function FilterModal({ onClose }: filterModalProps) {
     searchText,
     setSearchText,
     isLoggedIn,
+    hasActiveFilters
   } = useFilterModalManager();
   return (
     <div className=" hidden lg:flex flex-col absolute right-25 top-17 z-30 w-[70%] bg-white border border-black rounded-xl p-4  ">
@@ -33,7 +34,7 @@ export default function FilterModal({ onClose }: filterModalProps) {
           className="bg-black border border-gray500 text-white text-sm  font-family-inter font-normal rounded-lg px-3 py-2 flex items-center gap-2"
         />
         <FilterInput value={searchText} onChange={setSearchText} />
-        {hasChanges && (
+        {(hasChanges || hasActiveFilters) && (
           <FilterButton
             onApply={() => {
               applyFilters();

@@ -1,4 +1,4 @@
-import { ROUTES } from '@/config';
+import { ROUTES } from "@/config";
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import type { FilterRecord } from "./filterHookType";
@@ -67,6 +67,13 @@ export const useFilter = () => {
     navigate(params.toString() ? `/list?${params}` : ROUTES.LIST);
   };
 
+  const hasActiveFilters =
+    (filters.categories as number[])?.length > 0 ||
+    (filters.levels as number[])?.length > 0 ||
+    !!filters.sort ||
+    !!filters.my_quizzes ||
+    !!filters.not_completed;
+
   const hasChanges = hasFilterChanges(filters, originalFilters);
 
   return {
@@ -79,5 +86,6 @@ export const useFilter = () => {
     applyFilters,
     hasChanges,
     isLoggedIn,
+    hasActiveFilters,
   };
 };
