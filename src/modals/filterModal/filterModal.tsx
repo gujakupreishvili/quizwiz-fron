@@ -40,7 +40,10 @@ export default function FilterModal({ onClose }: filterModalProps) {
               applyFilters();
               onClose();
             }}
-            onClear={clearAll}
+            onClear={() => {
+              clearAll();
+              onClose();
+            }}
             hasChanges={hasChanges}
           />
         )}
