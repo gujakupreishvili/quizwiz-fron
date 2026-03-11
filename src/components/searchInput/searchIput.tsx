@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { SearchIcon, CancleIcon, Button } from "@/components";
 import type { searchInputprops } from "./searchInputtype";
 
-export default function SearchInput({ searchText, setSearchText }: searchInputprops) {
+export default function SearchInput({ searchText, setSearchText, onFocus, onBlur }: searchInputprops) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isFocused, setIsFocused] = useState(false);
   const isExpanded = isFocused || !!searchText;
@@ -11,11 +11,11 @@ export default function SearchInput({ searchText, setSearchText }: searchInputpr
     <div
       className={`flex items-center transition-all duration-400 ${
         isExpanded
-          ? "rounded-xl border border-gray300 shadow-md lg:w-64 w-40 overflow-hidden"
+          ? "rounded-xl border border-gray300 shadow-md lg:w-64 w-full overflow-hidden"
           : "lg:w-23 w-20"
       }`}
     >
-      <div className={`flex items-center gap-2 flex-1 px-3 py-1.5  ${isExpanded ? "bg-gray100/60" : ""}`}>
+      <div className={`flex items-center gap-2 flex-1 px-3 py-1.5 ${isExpanded ? "bg-gray100/60" : ""}`}>
         <SearchIcon />
         <input
           ref={inputRef}
@@ -24,8 +24,8 @@ export default function SearchInput({ searchText, setSearchText }: searchInputpr
           className="outline-none bg-transparent w-full"
           value={searchText}
           onChange={(e) => setSearchText(e.target.value)}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
+          onFocus={() => { setIsFocused(true); onFocus?.(); }}
+          onBlur={() => { setIsFocused(false); onBlur?.(); }}
         />
       </div>
 
