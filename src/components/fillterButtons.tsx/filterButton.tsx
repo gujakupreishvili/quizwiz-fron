@@ -18,7 +18,7 @@ export default function FilterButton({ onApply, onClear, hasChanges = true  }: F
       />
       <div className=" hidden lg:flex h-3 bg-gray300 w-px"></div>
       <div onClick={onClear} className="hidden lg:flex">
-        <p className="text-sm text-gray500 font-family-inter font-normal pr-2">Reset all filter</p>
+        <p className="text-sm text-gray500 font-family-inter font-normal pr-2 cursor-pointer">Reset all filter</p>
         <CancleIcon />
       </div>
     </div>
